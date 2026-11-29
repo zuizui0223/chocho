@@ -57,29 +57,31 @@
   ],
   "scope": "The original author-local Word hashes and image digests remain immutable reference values. The current full editable manuscript and SI are synchronized below; regenerated Word outputs are previews. Internal archives are deliberately not published.",
   "editable_source": {
-    "status": "EDITORIAL_REVISION_AFTER_WORD_SYNC",
-    "source": "Current editable Markdown; editorial revision of Results 3.3 and Discussion 4.1/4.3, 28 November 2026",
+    "status": "CONSUMER_CENTERED_MARINE_RESOURCE_REVISION",
+    "source": "Current editable source; marine/resource geography and butterfly-record synthesis, 29 November 2026",
+    "title": "Marine geography and port-associated host plant redistribution in island butterfly biogeography",
     "manuscript": {
       "path": "Manuscript.md",
-      "git_blob": "2c7b21236026880aa623badcfc178e303507ed66",
-      "sha256": "b01c053c42833bf345a089fae18fd72f928106ff986d7e217c6e8e7350e8dfbf",
-      "paragraphs": 116,
+      "git_blob": "e952938a720888c6ec8046f7579135abe27a7fe6",
+      "sha256": "f08ed6e8dddbfbeae163d51872d3d5964385057f3942187e598d4c710a2f20d7",
+      "paragraphs": 115,
       "figures": 5,
-      "tables": 0
+      "tables": 0,
+      "table_cells": 0
     },
     "supporting_information": {
       "path": "Supporting_Information.md",
-      "git_blob": "db924479b49b0fe9ce98350895a002e43ef6dff2",
-      "sha256": "7d71b27f0c10e90781fa07740767363d8d5ba03fa331921c3656187dc84b9581",
-      "paragraphs": 155,
+      "git_blob": "a63f9f21e26fec0a4aca78ba41d6b2e98bd334aa",
+      "sha256": "fa8221e4517ecf9cbf5696dec6559d17b9f07c0a1555ee919560f9f617057b8a",
+      "paragraphs": 161,
       "figures": 3,
       "tables": 9,
       "table_cells": 314
     },
     "exporter": "build_current_word.py",
-    "exporter_git_blob": "e123ea81d178e4fd7420981712785177d8420777",
-    "verification": "Initial Word-extraction identity is preserved in editable_source_history. Current editorial revision preserves paragraph count, five main and three SI figure positions, all eight captions, SI and plot data; arithmetic in revised section 3.3 checked against existing Table S3. Current CI Word export is separate from historical author-local Word files.",
-    "release_scope": "No private Word binary or raw source data included; CI-generated Word is an editable preview; reviewer access and publication rights remain pending."
+    "exporter_git_blob": "51330f60ec3dccb603f8a82c5ab53021778fcc8f",
+    "verification": "Historical Word synchronization and editorial versions retained. New display fields from three additional immutable sources and the existing v04 forecast receipt; current Word roundtrip checked by CI. Five main and three SI figures, nine SI tables and 314 cells retained.",
+    "release_scope": "No private source or original Word binaries included; no reviewer release or journal submission."
   },
   "editable_source_history": [
     {
@@ -106,6 +108,81 @@
       "exporter_git_blob": "e123ea81d178e4fd7420981712785177d8420777",
       "verification": "Both Markdown files match independent Word extraction at exact Git blob SHA. Word regenerated locally, all 288 ordered body blocks (paragraphs, figures and tables) match the author-local originals; all 314 cells and eight embedded image SHA-256 hashes match. Rendered previews have 22 and 27 pages; page-by-page layout is not asserted identical.",
       "release_scope": "No private Word binary or raw source data included; CI-generated Word is an editable preview; reviewer access and publication rights remain pending."
+    },
+    {
+      "status": "EDITORIAL_REVISION_AFTER_WORD_SYNC",
+      "source": "Current editable Markdown; editorial revision of Results 3.3 and Discussion 4.1/4.3, 28 November 2026",
+      "manuscript": {
+        "path": "Manuscript.md",
+        "git_blob": "2c7b21236026880aa623badcfc178e303507ed66",
+        "sha256": "b01c053c42833bf345a089fae18fd72f928106ff986d7e217c6e8e7350e8dfbf",
+        "paragraphs": 116,
+        "figures": 5,
+        "tables": 0
+      },
+      "supporting_information": {
+        "path": "Supporting_Information.md",
+        "git_blob": "db924479b49b0fe9ce98350895a002e43ef6dff2",
+        "sha256": "7d71b27f0c10e90781fa07740767363d8d5ba03fa331921c3656187dc84b9581",
+        "paragraphs": 155,
+        "figures": 3,
+        "tables": 9,
+        "table_cells": 314
+      },
+      "exporter": "build_current_word.py",
+      "exporter_git_blob": "e123ea81d178e4fd7420981712785177d8420777",
+      "verification": "Initial Word-extraction identity is preserved in editable_source_history. Current editorial revision preserves paragraph count, five main and three SI figure positions, all eight captions, SI and plot data; arithmetic in revised section 3.3 checked against existing Table S3. Current CI Word export is separate from historical author-local Word files.",
+      "release_scope": "No private Word binary or raw source data included; CI-generated Word is an editable preview; reviewer access and publication rights remain pending."
+    }
+  ],
+  "current_figures": [
+    {
+      "number": "1",
+      "renderer_stem": "fig1",
+      "embedded_png_sha256": null,
+      "layout": "revised"
+    },
+    {
+      "number": "2",
+      "renderer_stem": "fig2",
+      "embedded_png_sha256": "faafe79678f7f3138a400b919e20b6ced3ba6d93c4620a72d38d9f0d3a39e55c",
+      "layout": "former Figure 1"
+    },
+    {
+      "number": "3",
+      "renderer_stem": "fig3",
+      "embedded_png_sha256": "714f3acb324ae58be00f3c47afc53100755c21457fc7bb51314e11a6ba024e84",
+      "layout": "unchanged"
+    },
+    {
+      "number": "4",
+      "renderer_stem": "fig4",
+      "embedded_png_sha256": "14bbcbcf913b91de20a2b035e28c24aebd611bf0ec78954a28c37b0b2eb5beea",
+      "layout": "unchanged"
+    },
+    {
+      "number": "5",
+      "renderer_stem": "fig5",
+      "embedded_png_sha256": null,
+      "layout": "revised"
+    },
+    {
+      "number": "S3.1",
+      "renderer_stem": "figS33",
+      "embedded_png_sha256": "db1a3698c2cc12b297d5d4e4662be370a76644aec0533893ff07fd7e677a81f0",
+      "layout": "unchanged"
+    },
+    {
+      "number": "S3.2",
+      "renderer_stem": "figS32",
+      "embedded_png_sha256": "bfa516d453af58930886fbe13df8836006c8a5a6487e59e3a26a526fb5071b7b",
+      "layout": "unchanged"
+    },
+    {
+      "number": "S5.1",
+      "renderer_stem": "figS51",
+      "embedded_png_sha256": "bfe7c237a5d7b8b7abb1c432ac2388b853126f9ed8736260e10bb1f4606604f3",
+      "layout": "unchanged"
     }
   ]
 }

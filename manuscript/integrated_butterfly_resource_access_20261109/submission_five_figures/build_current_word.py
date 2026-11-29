@@ -113,8 +113,8 @@ def build(source,out,main):
             elif style.startswith('Heading'):ref=False
             elif ref and style=='Normal' and not text.startswith('The main text contains'):
                 pf=p.paragraph_format;pf.left_indent=Inches(.25);pf.first_line_indent=Inches(-.25);pf.line_spacing=1.15;pf.space_after=Pt(5)
-    expected=(116,5,0) if main else (155,3,9)
-    # Counts describe the frozen initial text; future intentional changes require a corresponding version update.
+    expected=(115,5,0) if main else (161,3,9)
+    # Counts describe the current reviewed editable source; intentional edits update them with its manifest.
     assert (npara,nfig,ntab)==expected, (source.name,npara,nfig,ntab,expected)
     out.parent.mkdir(parents=True,exist_ok=True);doc.save(out);reopened=Document(out)
     assert actual_blocks(reopened)==expected_blocks(blocks), f'Word round-trip mismatch: {source.name}'
