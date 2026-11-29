@@ -1,0 +1,12 @@
+# Consumer-centered marine and resource geography revision
+
+This revision starts from merged PR #197 (main a90b2f69274e6f8b0537b40d97cbf562796f855a). Five main and three supporting figures are retained, with floristic context first and a three-panel butterfly-record endpoint. The revised paper distinguishes movement geography from resource geography. No raw ecological model is refitted. Figure 1 includes the paired EuDiS morphology estimate; Figure 2 reproduces the original baseline plot; Figures 3 and 4 are unchanged; Figure 5 adds saved 155-species prediction gains and the more fully adjusted 51-island comparisons. Earlier response, latitude, local graph-null and historical host-category findings appear in Appendix S5.6.
+
+## Source pointers
+
+- [Original specialization results](../../butterfly_specialization_ecology_v0.2.md), [Table S3 accounting](../../../results/island_resource_gap_filling/VERIFIED_CROSS_LEVEL_GAP_ACCOUNTING_20261125.json).
+- [Paired EuDiS morphology](../../../results/eudis_thalasso_wcvp_gate_20261116/README_JA.md), [directional-current diagnostics](../../../results/directional_current_trait_filter_20261125/README.md).
+- [51-island holdout with historical botanical effort](../../../results/island51_pre2011_effort_control_20261107/README.md), [double-unseen](../../../results/island51_double_unseen_blocks_20261107/README.md), [latitude sensitivity](../../../results/island51_latitude_controls_20261107/README.md), [local AIS graph-null](../../../results/island51_AIS_local750_node_null_20261107/README.md), [historical plant composition](../../../results/island51_pre2011_public_general_flora_20261107/README.md), [historical host categories](../../../results/host_marine_bridge_audit_20261116/HOST_CATEGORIES_SOURCE_CROSSOVER_JA.md).
+- [155- and 224-species source evidence](../../../results/pr179_source_evidence_20261119/README.md), [localized host reports](../../../results/hosts_island_local_use_20261116/README.md).
+
+The earlier 32-species 66/115 result remains outside the confirmatory claims because Appendix S8 retains an unresolved competing 60/109 denominator. New conversation-only exploratory species correlations are not promoted as archived analyses. All earlier current, marine and effort adverse tests remain accessible. This editorial revision does not resolve source attribution, private data access, coauthor sign-off or journal submission. Historical Word and image hashes remain immutable.
