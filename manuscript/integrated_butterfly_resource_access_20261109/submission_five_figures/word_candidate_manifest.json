@@ -57,13 +57,13 @@
   ],
   "scope": "The original author-local Word hashes and image digests remain immutable reference values. The current full editable manuscript and SI are synchronized below; regenerated Word outputs are previews. Internal archives are deliberately not published.",
   "editable_source": {
-    "status": "CONSUMER_CENTERED_MARINE_RESOURCE_REVISION",
-    "source": "Current editable source; marine/resource geography and butterfly-record synthesis, 29 November 2026",
+    "status": "ABSTRACT_ONLY_EDITORIAL_FREEZE",
+    "source": "29 November 2026: structured abstract-only revision; existing manuscript framing retained for supervisor review",
     "title": "Marine geography and port-associated host plant redistribution in island butterfly biogeography",
     "manuscript": {
       "path": "Manuscript.md",
-      "git_blob": "e952938a720888c6ec8046f7579135abe27a7fe6",
-      "sha256": "f08ed6e8dddbfbeae163d51872d3d5964385057f3942187e598d4c710a2f20d7",
+      "git_blob": "1361f8cfe2f570d6129d83a22198b3c438754137",
+      "sha256": "6a8ef1c203dffdb923cbb8ab8ee1e7dc00d9d27457a0372d05d5f0ec07ae03f3",
       "paragraphs": 115,
       "figures": 5,
       "tables": 0,
@@ -80,8 +80,15 @@
     },
     "exporter": "build_current_word.py",
     "exporter_git_blob": "51330f60ec3dccb603f8a82c5ab53021778fcc8f",
-    "verification": "Historical Word synchronization and editorial versions retained. New display fields from three additional immutable sources and the existing v04 forecast receipt; current Word roundtrip checked by CI. Five main and three SI figures, nine SI tables and 314 cells retained.",
-    "release_scope": "No private source or original Word binaries included; no reviewer release or journal submission."
+    "verification": "Only the structured abstract was revised; title, keywords, introduction through references, captions, figure sources, and Supporting Information unchanged. Current manuscript SHA-256 updated; historical Word and source versions preserved. CI export must verify the new editable text.",
+    "release_scope": "No private source or original Word binaries included; no reviewer release or journal submission.",
+    "abstract_words": {
+      "whitespace_including_structured_labels": 282,
+      "excluding_structured_labels": 271,
+      "conservative_split_hyphens_slashes_en_dashes_including_labels": 296,
+      "maximum": 300,
+      "scope": "Excludes abstract heading and keywords."
+    }
   },
   "editable_source_history": [
     {
@@ -133,6 +140,33 @@
       "exporter_git_blob": "e123ea81d178e4fd7420981712785177d8420777",
       "verification": "Initial Word-extraction identity is preserved in editable_source_history. Current editorial revision preserves paragraph count, five main and three SI figure positions, all eight captions, SI and plot data; arithmetic in revised section 3.3 checked against existing Table S3. Current CI Word export is separate from historical author-local Word files.",
       "release_scope": "No private Word binary or raw source data included; CI-generated Word is an editable preview; reviewer access and publication rights remain pending."
+    },
+    {
+      "status": "CONSUMER_CENTERED_MARINE_RESOURCE_REVISION",
+      "source": "Current editable source; marine/resource geography and butterfly-record synthesis, 29 November 2026",
+      "title": "Marine geography and port-associated host plant redistribution in island butterfly biogeography",
+      "manuscript": {
+        "path": "Manuscript.md",
+        "git_blob": "e952938a720888c6ec8046f7579135abe27a7fe6",
+        "sha256": "f08ed6e8dddbfbeae163d51872d3d5964385057f3942187e598d4c710a2f20d7",
+        "paragraphs": 115,
+        "figures": 5,
+        "tables": 0,
+        "table_cells": 0
+      },
+      "supporting_information": {
+        "path": "Supporting_Information.md",
+        "git_blob": "a63f9f21e26fec0a4aca78ba41d6b2e98bd334aa",
+        "sha256": "fa8221e4517ecf9cbf5696dec6559d17b9f07c0a1555ee919560f9f617057b8a",
+        "paragraphs": 161,
+        "figures": 3,
+        "tables": 9,
+        "table_cells": 314
+      },
+      "exporter": "build_current_word.py",
+      "exporter_git_blob": "51330f60ec3dccb603f8a82c5ab53021778fcc8f",
+      "verification": "Historical Word synchronization and editorial versions retained. New display fields from three additional immutable sources and the existing v04 forecast receipt; current Word roundtrip checked by CI. Five main and three SI figures, nine SI tables and 314 cells retained.",
+      "release_scope": "No private source or original Word binaries included; no reviewer release or journal submission."
     }
   ],
   "current_figures": [
