@@ -1,5 +1,5 @@
 """Rebuild display data from immutable GitHub blobs; no raw ecological refit."""
-import argparse,csv,hashlib,io,json,subprocess,urllib.request
+import argparse,csv,hashlib,io,json,re,subprocess,urllib.request
 from pathlib import Path
 P=Path(__file__).resolve().parent
 M=json.loads((P/'source_manifest.json').read_text())
@@ -23,7 +23,7 @@ def check(d):
     assert set(d)==set(M['fingerprints'])
     for k,v in d.items():
         got=fnv(canonical(v));assert got==M['fingerprints'][k], (k,got,M['fingerprints'][k])
-    print('PASS: 17 source-derived display fields (FNV-1a over 9-decimal canonical numbers)')
+    print('PASS: 20 source-derived display fields (FNV-1a over 9-decimal canonical numbers)')
     return d
 
 def read_sources(args):
@@ -53,11 +53,24 @@ def rebuild(R):
     for l,h in [(0,60),(60,120),(120,180),(180,239)]:
         z=[mi[r['species']] for r in s[l:h]];groups.append([len(z),total(z,'added'),total(z,'empty')])
     B,C,E=f['panel_B_224_butterfly_source'],f['panel_C_eight_unseen_worlds'],f['panel_D_south_america']
+    line=next(x for x in R['thalassochory_receipt'].splitlines() if x.startswith('| 島 | **22** |'))
+    trait=[float(x) for x in re.findall(r'\+\d+\.\d+',line)]
+    assert len(trait)==3
+    forecast=f['panel_A_155_independently_indexed_butterflies']['mse_reduction_percent']
+    def score(key,field,value,pair_class=None):
+        r=[r for r in rows(key) if r['target']=='new_butterfly_jaccard' and r[field]==value and (pair_class is None or r['pair_class']==pair_class)]
+        assert len(r)==1
+        return float(r[0]['MSE_reduction_percent'])
+    comparisons=('CRE_to_HCRE','HRE_to_HCRE')
+    island51=[[score('island51_effort','comparison',v) for v in comparisons],[score('island51_double','contrast',v,'all_pairs') for v in comparisons]]
     out={'source_commit':M['sources'][0]['ref'],
          'scatter':[[int(r['native_resource_units']),int(mi[r['species']]['added'])] for r in s],
          'observations':[r[1:4] for r in d['observations']],
          'fit':{k:d['fits'][k] for k in ['mean_logdistance','sd_logdistance','min_km','max_km','observed','potential']},
          'baseline':[[total(a,k) for k in ['cells','native','added']] for a in [i,main]],
+         'thalassochory':trait,
+         'forecast':[forecast[k] for k in ['time_held','spatial_held','over_100km']],
+         'island51':island51,
          'port':[est(j['fig2']['port_coefficient'][k]['estimate'],j['fig2']['port_coefficient'][k]['descriptive_HC3_95']) for k in ['introduced','native','introduced_minus_native']],
          'jaccard':[j['fig2']['whole_flora_jaccard'][k+'_median'] for k in ['introduced','native']],
          'count_predictions':[[q['marginal_count_predictions'][f'km{v}'][k] for v in [100,1000,4000]] for k in ['native','contemporary']],
@@ -82,5 +95,5 @@ def main():
         previous=json.loads(target.read_text())
         assert normalize(out)==normalize(previous),'Refusing to overwrite different display input'
     target.write_text(json.dumps(out,indent=2)+'\n')
-    print('PASS: pinned public source data and all 17 fingerprints; wrote',target)
+    print('PASS: pinned public source data and all 20 fingerprints; wrote',target)
 if __name__=='__main__':main()
