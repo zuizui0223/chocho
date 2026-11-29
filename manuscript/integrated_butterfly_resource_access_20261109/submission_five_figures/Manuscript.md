@@ -4,19 +4,19 @@
 
 ## Structured abstract
 
-**Aim.** Island butterfly biogeography reflects both the geography of insect movement and the availability of larval food plants. We examine how marine geography and human-associated plant redistribution structure native and introduced island floras, and how their resource geography corresponds to butterfly distributions.
+**Aim.** Island butterfly biogeography encompasses access to islands and to larval resources. We examine how marine geography and port-associated plant supply relate to larval resources and recorded butterfly distributions.
 
 **Location.** Global botanical regions and Macaronesian islands.
 
-**Time period.** Contemporary plant distributions; butterfly records, 2001–2024.
+**Time period.** Contemporary floras; butterfly records, 2001–2024.
 
-**Major taxa studied.** Butterflies and their larval host plants.
+**Major taxa studied.** Butterflies and larval host plants.
 
-**Methods.** We reconstructed known-host resources for 239 butterflies across 369 botanical regions, compared native and introduced floras across 126 island regions, and examined marine geography, dispersal morphology and port associations. We evaluated independent occurrence records and retrospective species and assemblage predictions.
+**Methods.** Holding documented host identities fixed, we mapped resources for 239 butterflies across 369 botanical regions, compared native and introduced floras across 126 island regions, and evaluated dispersal morphology, marine geography, ports and independent butterfly records.
 
-**Results.** Native floras had a higher representation of seawater-dispersal morphology; introduced floras were ten times as similar among islands and positively associated with port counts. Including introduced hosts increased potential resource coverage by 119% on islands and 41% on mainlands. Native-host coverage declined with mainland distance, whereas contemporary coverage had a nearly flat estimated gradient. The introduced-only resource share rose from 55% at 100 km to 72% at 4,000 km. Gains spanned the specialization spectrum, reaching 82 of 97 one-host-family butterflies; 38 plants supplied half of global additions. Among recorded island butterflies, introduced-only host shares increased with isolation: 193 butterfly–region combinations had only introduced mapped hosts, with 143 recorded in multiple years. Host information improved retrospective temporal and spatial predictions by 4.1% and 3.0%. In selected islands, host composition and marine resistance provided complementary predictive information for later assemblages. Documented endemic larval feeding illustrated the incorporation of introduced hosts into island interactions.
+**Results.** Native floras had greater representation of seawater-dispersal morphology; introduced floras were ten times as similar among islands and positively associated with port counts. Introduced hosts alone supplied 54% of contemporary island opportunities; relative gains were 119% on islands versus 41% on mainlands. Native-host coverage declined with isolation more strongly at species than family resolution; contemporary estimates were nearly flat, with an uncertain slope contrast. Fitted introduced-only shares rose from 55% at 100 km to 72% at 4,000 km. Butterflies with the broadest versus narrowest native-resource distributions filled 46% versus 9% of island gaps. Globally, gains reached 82 of 97 one-host-family butterflies; 38 plants supplied half of additions. Among recorded butterfly–region combinations with mapped hosts, introduced-only shares increased with isolation (β = 0.44; nearest/farthest quartiles 11%/61%; sparse remote records and effort-sensitive estimates). Adding host information reduced temporal and spatial prediction errors by 4.1% and 3.0% for 155 species. Monarchs were recorded in 20 of 42 island regions with only introduced mapped hosts; endemic *Pieris cheiranthi* larvae fed on introduced *Tropaeolum majus*.
 
-**Main conclusions.** The geography of larval resources complements the geography of dispersal in understanding island butterflies. Native floristic structure and human-associated plant supply together describe a changing landscape of potential ecological opportunities, with implications for interaction-based conservation.
+**Main conclusions.** Port-associated introduced floras supplement geographically filtered native resources. Introduced hosts supply most mapped resource opportunities on remote islands, a gradient echoed in butterfly records. Resource geography complements dispersal in island biogeography.
 
 **Keywords:** butterfly–plant interactions, dispersal, introduced plants, island biogeography, larval host plants, marine geography, ports
 
