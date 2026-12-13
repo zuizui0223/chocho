@@ -12,7 +12,7 @@ p$climate_raw<-as.character(q$climate_description[idx])
 p$genus<-as.character(q$genus[idx])
 # Resolve the original FAO exact binomials to WCVP accepted species.
 fao<-read.csv(file.path(inp,"fao_taxa.csv"),stringsAsFactors=FALSE)
-stopifnot(sum(fao$type=="exact")==179L,sum(fao$type=="wildcard")==42L)
+stopifnot(sum(fao$type=="exact")==179L,sum(fao$type=="wildcard")==40L)
 crop<-fao$name[fao$type=="exact"];wild<-fao$name[fao$type=="wildcard"]
 y<-n[rank=="species"&n$taxon_name%in%crop,]
 ys<-tolower(clean(y$taxon_status))

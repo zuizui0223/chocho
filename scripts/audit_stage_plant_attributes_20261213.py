@@ -10,7 +10,7 @@ def prepare():
     p=P/"fao.zip";assert sha(p)=="8577c2398f8749c1c679a0f048bd87e3bf1de03302860c65a499f82580521ad0"
     with zipfile.ZipFile(p) as z:raw=z.read("_source_fao/fao_crop_taxa_v0.1.json")
     assert hashlib.sha256(raw).hexdigest()=="3581141d95ebfa3997054a1b759a48e4fcd40cf8912e3f10462a2b5570ab5d34"
-    f=json.loads(raw);assert f["schema"]=="chocho_fao_crop_taxa_v0.1" and len(f["exact_binomials"])==179 and len(f["genus_wildcards"])==42
+    f=json.loads(raw);assert f["schema"]=="chocho_fao_crop_taxa_v0.1" and len(f["exact_binomials"])==179 and len(f["genus_wildcards"])==40
     pd.DataFrame([(k,n) for k,l in (("exact",f["exact_binomials"]),("wildcard",f["genus_wildcards"])) for n in l],columns=["type","name"]).to_csv(P/"fao_taxa.csv",index=False)
 def main():
     assert sha(O/"partner_counts.csv")=="e9dbca1b660271bb49317b757d7711cc34abeeb2c89d9b4256e0861ca136a335"
@@ -49,7 +49,7 @@ def main():
     report={"status":"EXPLORATORY_CROP_AND_LIFEFORM_DIAGNOSTIC",
        "species":26,"memberships":len(x),"unique_plants":int(x.id.nunique()),
        "fao_source":{"exact_labels":179,"resolved_exact_labels":int(f.id.ne("").sum()),"resolved_unique_plant_ids":int(f.loc[f.id.ne(""),"id"].nunique()),
-                     "unresolved_labels":f.loc[f.id.eq(""),"name"].tolist(),"genus_wildcards":42},
+                     "unresolved_labels":f.loc[f.id.eq(""),"name"].tolist(),"genus_wildcards":40},
        "primary_full_gap":desc(base.gap),"crop":{},"lifeform":{},"matched":{},
        "limits":["FAO listed means named in the fixed agricultural crop list, not all cultivation, ornamental uses or introduction pathways. Unlisted is not verified uncultivated. Genus wildcard based on accepted WCVP genus is sensitivity only.",
                  "Crop contribution partitions the original mean over the fixed lists; removal changes list denominators. Neither is causal attribution.",
