@@ -1,0 +1,32 @@
+name: Butterfly life-stage coverage preflight
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/audit_life_stage_coverage_20261213.py
+      - .github/workflows/chocho-life-stage-coverage-20261213.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage-coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect original archive header and query fixed species stage counts
+        run: |
+          python -m py_compile scripts/audit_life_stage_coverage_20261213.py
+          python -u scripts/audit_life_stage_coverage_20261213.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: butterfly-stage-coverage-20261213
+          path: _stage_coverage/
+          retention-days: 30
+          if-no-files-found: error
