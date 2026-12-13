@@ -1,0 +1,51 @@
+name: Adult flower-partner geography preflight
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/map_adult_flower_partners_20261213.R
+      - scripts/audit_adult_larval_resource_geography_20261213.py
+      - .github/workflows/chocho-adult-flower-partners-20261213.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  adult-partners:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: matildabrown/rWCVPdata
+          ref: 65bed76bae9d644ccb6ad200c05f9f5071d89e05
+          path: _wcvp
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: bb4d8f00fbdb97fa2d90f606a8c9e7e0620646f2
+          path: _resource
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch immutable flower-visitation data and verify blob
+        run: |
+          mkdir -p _adult_partner _adult_input
+          curl --fail --location --retry 3 --silent --show-error https://raw.githubusercontent.com/joseblanuza/EuPPollNet/54bcb8e23bdc221d930a6d212778103bbbff5287/Data/3_Final_data/Interaction_data.csv.gz -o _adult_input/interactions.csv.gz
+          test "$(git hash-object _adult_input/interactions.csv.gz)" = 6e639d4af81feee76eefa6804622f8b901c39feb
+          test "$(git -C _wcvp rev-parse HEAD)" = 65bed76bae9d644ccb6ad200c05f9f5071d89e05
+      - name: Resolve partners with WCVP v13
+        run: |
+          command -v Rscript || (sudo apt-get update -qq && sudo apt-get install -y -qq r-base-core)
+          Rscript scripts/map_adult_flower_partners_20261213.R _adult_input/interactions.csv.gz _wcvp provenance/reviewer_defenses/results/host_forecast_validation_20261029/forecast_all_225_disposition.csv _adult_partner
+          python scripts/audit_adult_larval_resource_geography_20261213.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chocho-adult-flower-partner-coverage
+          path: _adult_partner/
+          retention-days: 30
+          if-no-files-found: warn
