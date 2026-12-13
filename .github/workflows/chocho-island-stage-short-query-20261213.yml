@@ -1,0 +1,52 @@
+name: Repair island stage queries and verify partial bridge
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/audit_partial_stage_bridge_20261213.py
+      - scripts/repair_island_stage_short_queries_20261213.py
+      - .github/workflows/chocho-island-stage-short-query-20261213.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  short-query:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: bb4d8f00fbdb97fa2d90f606a8c9e7e0620646f2
+          path: _resource
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable aggregate artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _stage_input _stage_repair
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16651212666/zip" > _stage_input/island.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16651785287/zip" > _stage_input/partner.zip
+          python -m pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'statsmodels>=0.14,<1' 'shapely>=2,<3'
+      - name: Verify partial island-record contrasts
+        run: |
+          python scripts/audit_partial_stage_bridge_20261213.py --island _stage_input/island.zip --partner _stage_input/partner.zip --out _stage_repair/partial84_summary.json
+      - name: Requery all eligible footprints with short URLs and exact-key controls
+        run: |
+          python -u scripts/repair_island_stage_short_queries_20261213.py --original _stage_input/island.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chocho-island-stage-short-query-repair
+          path: _stage_repair/
+          retention-days: 90
+          if-no-files-found: warn
