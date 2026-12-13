@@ -1,0 +1,481 @@
+{
+  "source_head": "824b2a188cbd5c8d101160e24a4950543a900184",
+  "workflow_run": 49055378750,
+  "artifact_id": 16651785287,
+  "artifact_zip_sha256": "a524f5c256ee0bd252c5f5d583cb408a37c2c6250a5662f1d1347f626161b1e6",
+  "local_verification": "Downloaded ZIP exact SHA256; verified all 224 unique species summaries, unique adult map cells and native/current counts against cell file. No individual observations republished.",
+  "report": {
+    "status": "SOURCE_LOCKED_EXPLORATORY_ADULT_PARTNER_MAP",
+    "source": {
+      "EuPPollNet_DOI": "10.1111/geb.70000",
+      "version": "v1.3.0",
+      "commit": "54bcb8e23bdc221d930a6d212778103bbbff5287",
+      "interaction_blob": "6e639d4af81feee76eefa6804622f8b901c39feb",
+      "WCVP_commit": "65bed76bae9d644ccb6ad200c05f9f5071d89e05",
+      "larval_matrix_sha256": "ec6a5530d65ac0b04f230e0c51fd68bf543555641a17b94795996bf11ce257d0"
+    },
+    "source_taxonomy_qa": [
+      {
+        "metric": "source_rows",
+        "value": "623476"
+      },
+      {
+        "metric": "exact_focal_rows",
+        "value": "3998"
+      },
+      {
+        "metric": "exact_focal_butterflies",
+        "value": "50"
+      },
+      {
+        "metric": "focal_binomial_plant_rows",
+        "value": "3923"
+      },
+      {
+        "metric": "distinct_input_plant_binomials",
+        "value": "285"
+      },
+      {
+        "metric": "unambiguous_wcvp_binomials",
+        "value": "240"
+      },
+      {
+        "metric": "distinct_resolved_distributed_plant_ids",
+        "value": "240"
+      },
+      {
+        "metric": "distinct_resolved_butterfly_plant_pairs",
+        "value": "638"
+      },
+      {
+        "metric": "conflicting_plant_region_origins_quarantined",
+        "value": "0"
+      }
+    ],
+    "cohorts": {
+      "plants_ge_1_studies_ge_1": {
+        "global": {
+          "species": 49,
+          "cells": 18081,
+          "adult": {
+            "native": 5086,
+            "current": 8147,
+            "added": 3061,
+            "introduced_only_share": 0.37572112434024796,
+            "native_coverage": 0.28128975167302694,
+            "gap_filling": 0.23555213543670642
+          },
+          "larva": {
+            "native": 6205,
+            "current": 9413,
+            "added": 3208,
+            "introduced_only_share": 0.34080526930840327,
+            "native_coverage": 0.3431779215751341,
+            "gap_filling": 0.2701246210845403
+          },
+          "stage_category_cross_tab": {
+            "N_N": 3835,
+            "N_I": 631,
+            "N_Z": 620,
+            "I_N": 852,
+            "I_I": 1152,
+            "I_Z": 1057,
+            "Z_N": 1518,
+            "Z_I": 1425,
+            "Z_Z": 6991
+          },
+          "both_current": 6470,
+          "adult_current_larval_unmapped": 1677,
+          "larval_current_adult_unmapped": 2943
+        },
+        "islands": {
+          "species": 49,
+          "cells": 6174,
+          "adult": {
+            "native": 748,
+            "current": 1656,
+            "added": 908,
+            "introduced_only_share": 0.5483091787439613,
+            "native_coverage": 0.12115322319403952,
+            "gap_filling": 0.16734242535938076
+          },
+          "larva": {
+            "native": 1034,
+            "current": 2123,
+            "added": 1089,
+            "introduced_only_share": 0.5129533678756477,
+            "native_coverage": 0.16747651441528993,
+            "gap_filling": 0.21186770428015564
+          },
+          "stage_category_cross_tab": {
+            "N_N": 546,
+            "N_I": 92,
+            "N_Z": 110,
+            "I_N": 149,
+            "I_I": 414,
+            "I_Z": 345,
+            "Z_N": 339,
+            "Z_I": 583,
+            "Z_Z": 3596
+          },
+          "both_current": 1201,
+          "adult_current_larval_unmapped": 455,
+          "larval_current_adult_unmapped": 922
+        },
+        "mainland": {
+          "species": 49,
+          "cells": 11613,
+          "adult": {
+            "native": 4202,
+            "current": 6345,
+            "added": 2143,
+            "introduced_only_share": 0.33774625689519305,
+            "native_coverage": 0.3618358735899423,
+            "gap_filling": 0.28916475509377954
+          },
+          "larva": {
+            "native": 5026,
+            "current": 7123,
+            "added": 2097,
+            "introduced_only_share": 0.2943984276288081,
+            "native_coverage": 0.432790837854129,
+            "gap_filling": 0.3183543342948231
+          },
+          "stage_category_cross_tab": {
+            "N_N": 3185,
+            "N_I": 529,
+            "N_Z": 488,
+            "I_N": 699,
+            "I_I": 737,
+            "I_Z": 707,
+            "Z_N": 1142,
+            "Z_I": 831,
+            "Z_Z": 3295
+          },
+          "both_current": 5150,
+          "adult_current_larval_unmapped": 1195,
+          "larval_current_adult_unmapped": 1973
+        }
+      },
+      "plants_ge_3_studies_ge_1": {
+        "global": {
+          "species": 40,
+          "cells": 14760,
+          "adult": {
+            "native": 4598,
+            "current": 7341,
+            "added": 2743,
+            "introduced_only_share": 0.3736548154202425,
+            "native_coverage": 0.3115176151761518,
+            "gap_filling": 0.26992717968903757
+          },
+          "larva": {
+            "native": 5543,
+            "current": 8356,
+            "added": 2813,
+            "introduced_only_share": 0.33664432742939204,
+            "native_coverage": 0.3755420054200542,
+            "gap_filling": 0.3051969187371162
+          },
+          "stage_category_cross_tab": {
+            "N_N": 3578,
+            "N_I": 557,
+            "N_Z": 463,
+            "I_N": 782,
+            "I_I": 1100,
+            "I_Z": 861,
+            "Z_N": 1183,
+            "Z_I": 1156,
+            "Z_Z": 5080
+          },
+          "both_current": 6017,
+          "adult_current_larval_unmapped": 1324,
+          "larval_current_adult_unmapped": 2339
+        },
+        "islands": {
+          "species": 40,
+          "cells": 5040,
+          "adult": {
+            "native": 691,
+            "current": 1519,
+            "added": 828,
+            "introduced_only_share": 0.5450954575378538,
+            "native_coverage": 0.13710317460317462,
+            "gap_filling": 0.1903885950793286
+          },
+          "larva": {
+            "native": 950,
+            "current": 1970,
+            "added": 1020,
+            "introduced_only_share": 0.5177664974619289,
+            "native_coverage": 0.1884920634920635,
+            "gap_filling": 0.24938875305623473
+          },
+          "stage_category_cross_tab": {
+            "N_N": 527,
+            "N_I": 83,
+            "N_Z": 81,
+            "I_N": 140,
+            "I_I": 403,
+            "I_Z": 285,
+            "Z_N": 283,
+            "Z_I": 534,
+            "Z_Z": 2704
+          },
+          "both_current": 1153,
+          "adult_current_larval_unmapped": 366,
+          "larval_current_adult_unmapped": 817
+        },
+        "mainland": {
+          "species": 40,
+          "cells": 9480,
+          "adult": {
+            "native": 3784,
+            "current": 5691,
+            "added": 1907,
+            "introduced_only_share": 0.3350904937620805,
+            "native_coverage": 0.3991561181434599,
+            "gap_filling": 0.33479634831460675
+          },
+          "larva": {
+            "native": 4463,
+            "current": 6239,
+            "added": 1776,
+            "introduced_only_share": 0.28466100336592404,
+            "native_coverage": 0.47078059071729955,
+            "gap_filling": 0.353996412198525
+          },
+          "stage_category_cross_tab": {
+            "N_N": 2952,
+            "N_I": 466,
+            "N_Z": 366,
+            "I_N": 638,
+            "I_I": 697,
+            "I_Z": 572,
+            "Z_N": 873,
+            "Z_I": 613,
+            "Z_Z": 2303
+          },
+          "both_current": 4753,
+          "adult_current_larval_unmapped": 938,
+          "larval_current_adult_unmapped": 1486
+        }
+      },
+      "plants_ge_5_studies_ge_2": {
+        "global": {
+          "species": 25,
+          "cells": 9225,
+          "adult": {
+            "native": 3441,
+            "current": 5426,
+            "added": 1985,
+            "introduced_only_share": 0.36583118319203833,
+            "native_coverage": 0.3730081300813008,
+            "gap_filling": 0.3431881051175657
+          },
+          "larva": {
+            "native": 4134,
+            "current": 6133,
+            "added": 1999,
+            "introduced_only_share": 0.3259416272623512,
+            "native_coverage": 0.448130081300813,
+            "gap_filling": 0.39265370261245336
+          },
+          "stage_category_cross_tab": {
+            "N_N": 2762,
+            "N_I": 416,
+            "N_Z": 263,
+            "I_N": 630,
+            "I_I": 800,
+            "I_Z": 555,
+            "Z_N": 742,
+            "Z_I": 783,
+            "Z_Z": 2274
+          },
+          "both_current": 4608,
+          "adult_current_larval_unmapped": 818,
+          "larval_current_adult_unmapped": 1525
+        },
+        "islands": {
+          "species": 25,
+          "cells": 3150,
+          "adult": {
+            "native": 507,
+            "current": 1199,
+            "added": 692,
+            "introduced_only_share": 0.5771476230191827,
+            "native_coverage": 0.16095238095238096,
+            "gap_filling": 0.2618236852062051
+          },
+          "larva": {
+            "native": 730,
+            "current": 1537,
+            "added": 807,
+            "introduced_only_share": 0.5250487963565387,
+            "native_coverage": 0.23174603174603176,
+            "gap_filling": 0.33347107438016527
+          },
+          "stage_category_cross_tab": {
+            "N_N": 409,
+            "N_I": 58,
+            "N_Z": 40,
+            "I_N": 125,
+            "I_I": 347,
+            "I_Z": 220,
+            "Z_N": 196,
+            "Z_I": 402,
+            "Z_Z": 1353
+          },
+          "both_current": 939,
+          "adult_current_larval_unmapped": 260,
+          "larval_current_adult_unmapped": 598
+        },
+        "mainland": {
+          "species": 25,
+          "cells": 5925,
+          "adult": {
+            "native": 2847,
+            "current": 4135,
+            "added": 1288,
+            "introduced_only_share": 0.31148730350665055,
+            "native_coverage": 0.48050632911392405,
+            "gap_filling": 0.4184535412605588
+          },
+          "larva": {
+            "native": 3312,
+            "current": 4491,
+            "added": 1179,
+            "introduced_only_share": 0.2625250501002004,
+            "native_coverage": 0.5589873417721519,
+            "gap_filling": 0.45120551090700345
+          },
+          "stage_category_cross_tab": {
+            "N_N": 2282,
+            "N_I": 352,
+            "N_Z": 213,
+            "I_N": 502,
+            "I_I": 453,
+            "I_Z": 333,
+            "Z_N": 528,
+            "Z_I": 374,
+            "Z_Z": 888
+          },
+          "both_current": 3589,
+          "adult_current_larval_unmapped": 546,
+          "larval_current_adult_unmapped": 902
+        }
+      },
+      "plants_ge_10_studies_ge_2": {
+        "global": {
+          "species": 19,
+          "cells": 7011,
+          "adult": {
+            "native": 2852,
+            "current": 4547,
+            "added": 1695,
+            "introduced_only_share": 0.3727732570925885,
+            "native_coverage": 0.40678933105120524,
+            "gap_filling": 0.40754989180091367
+          },
+          "larva": {
+            "native": 3142,
+            "current": 4723,
+            "added": 1581,
+            "introduced_only_share": 0.3347448655515562,
+            "native_coverage": 0.4481529025816574,
+            "gap_filling": 0.408632721633497
+          },
+          "stage_category_cross_tab": {
+            "N_N": 2240,
+            "N_I": 382,
+            "N_Z": 230,
+            "I_N": 533,
+            "I_I": 692,
+            "I_Z": 470,
+            "Z_N": 369,
+            "Z_I": 507,
+            "Z_Z": 1588
+          },
+          "both_current": 3847,
+          "adult_current_larval_unmapped": 700,
+          "larval_current_adult_unmapped": 876
+        },
+        "islands": {
+          "species": 19,
+          "cells": 2394,
+          "adult": {
+            "native": 417,
+            "current": 1036,
+            "added": 619,
+            "introduced_only_share": 0.5974903474903475,
+            "native_coverage": 0.17418546365914786,
+            "gap_filling": 0.3131006575619626
+          },
+          "larva": {
+            "native": 548,
+            "current": 1203,
+            "added": 655,
+            "introduced_only_share": 0.544472152950956,
+            "native_coverage": 0.22890559732664995,
+            "gap_filling": 0.35482123510292524
+          },
+          "stage_category_cross_tab": {
+            "N_N": 329,
+            "N_I": 54,
+            "N_Z": 34,
+            "I_N": 116,
+            "I_I": 313,
+            "I_Z": 190,
+            "Z_N": 103,
+            "Z_I": 288,
+            "Z_Z": 967
+          },
+          "both_current": 812,
+          "adult_current_larval_unmapped": 224,
+          "larval_current_adult_unmapped": 391
+        },
+        "mainland": {
+          "species": 19,
+          "cells": 4503,
+          "adult": {
+            "native": 2364,
+            "current": 3435,
+            "added": 1071,
+            "introduced_only_share": 0.31179039301310046,
+            "native_coverage": 0.524983344437042,
+            "gap_filling": 0.5007012622720898
+          },
+          "larva": {
+            "native": 2526,
+            "current": 3442,
+            "added": 916,
+            "introduced_only_share": 0.2661243463102847,
+            "native_coverage": 0.5609593604263824,
+            "gap_filling": 0.4633282751643905
+          },
+          "stage_category_cross_tab": {
+            "N_N": 1855,
+            "N_I": 323,
+            "N_Z": 186,
+            "I_N": 414,
+            "I_I": 379,
+            "I_Z": 278,
+            "Z_N": 257,
+            "Z_I": 214,
+            "Z_Z": 597
+          },
+          "both_current": 2971,
+          "adult_current_larval_unmapped": 464,
+          "larval_current_adult_unmapped": 471
+        }
+      }
+    },
+    "limits": [
+      "Adult resource map projects European recorded flower-visitor partners; it is not a global nectar catalogue or observed feeding.",
+      "Exact butterfly names only, unambiguous WCVP accepted species; unmatched taxa not zero-use.",
+      "No comparison of adult-vs-larva biological resource restriction from unmatched catalogue coverage. Unequal partner-list completeness and geographic source coverage confound cross-stage contrast.",
+      "Same source-derived region mapping and separate within-stage native vs contemporary accounting; no historical arrivals or realized reproduction.",
+      "Thresholds are fixed before results. No new manuscript claim."
+    ]
+  }
+}
