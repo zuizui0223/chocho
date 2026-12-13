@@ -1,0 +1,39 @@
+name: Replay stage resource coverage decomposition
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/audit_stage_resource_decomposition_20261213.py
+      - .github/workflows/chocho-stage-resource-decomposition.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover source-verified count artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _decomp
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16658061829/zip" > _decomp/counts.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16652518454/zip" > _decomp/island.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16651785287/zip" > _decomp/eu.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16656387057/zip" > _decomp/dopi.zip
+          python -m pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'scipy>=1.13,<2'
+          python scripts/audit_stage_resource_decomposition_20261213.py --counts _decomp/counts.zip --island _decomp/island.zip --eu _decomp/eu.zip --dopi _decomp/dopi.zip --out _decomp_result
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: chocho-stage-resource-decomposition
+          path: _decomp_result/
+          retention-days: 90
