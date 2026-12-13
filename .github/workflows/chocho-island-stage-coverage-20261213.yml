@@ -1,0 +1,38 @@
+name: Island butterfly adult-larva footprint audit
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/audit_island_stage_coverage_20261213.py
+      - .github/workflows/chocho-island-stage-coverage-20261213.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  island-stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: bb4d8f00fbdb97fa2d90f606a8c9e7e0620646f2
+          path: _resource
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify geographic footprint and count stage records
+        run: |
+          python -m pip install 'numpy>=1.26,<3' 'shapely>=2.0,<3'
+          python -m py_compile scripts/audit_island_stage_coverage_20261213.py
+          python -u scripts/audit_island_stage_coverage_20261213.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: butterfly-island-stage-coverage-20261213
+          path: _island_stage/
+          retention-days: 30
+          if-no-files-found: warn
