@@ -1,0 +1,43 @@
+name: Reproduce 119-region butterfly life-stage isolation
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/audit_stage_isolation_119_20261213.py
+      - results/life_stage_coverage_20261213/VERIFIED_STAGE_ISOLATION_LOCAL.json
+      - .github/workflows/chocho-stage-isolation-119-20261213.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage-isolation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify immutable aggregate sources and reproduce local regressions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _stage_input _stage_iso
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16652518454/zip" > _stage_input/repair.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15001345576/zip" > _stage_input/geo.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16651212666/zip" > _stage_input/prior.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16651785287/zip" > _stage_input/partner.zip
+          python -m pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'statsmodels>=0.14,<1'
+          python scripts/audit_stage_isolation_119_20261213.py --repair _stage_input/repair.zip --geo _stage_input/geo.zip --prior _stage_input/prior.zip --partner _stage_input/partner.zip --out _stage_iso/summary.json
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: chocho-life-stage-isolation-119
+          path: _stage_iso/
+          retention-days: 90

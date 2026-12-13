@@ -1,0 +1,147 @@
+{
+  "status": "LOCAL_REANALYSIS_OF_EXACT_AGGREGATE_ARTIFACTS",
+  "artifact_sha256": {
+    "repair": "27c93d0b2fe9af2756744555f90d95df6e101afc95cae14b582275e32ed7dc51",
+    "geo": "57507353d9bfb81689618b1876b41df29428b197c07444f0eef9f2fc55454682",
+    "prior": "b8887643b6c30c52105b61a342c4edaa6f5ccc349e653435bfc8a90426e1fde8",
+    "partner": "a524f5c256ee0bd252c5f5d583cb408a37c2c6250a5662f1d1347f626161b1e6"
+  },
+  "method": "Exploratory equal-region log((I+0.5)/(N+0.5)) regressions on standardized log mainland distance, log ports, log area, abs centroid latitude, log(1+combined labelled adult/larva record incidences), TDWG Level1 FE. Stage counts are distinct species-region positives; common support requires >=1 mapped record in each stage. Direct paired difference uses same regions and design, cluster-t intervals by Level1. Post-result follow-up, not preregistered; minimum 40 regions/5 divisions as original protocol. No inference of biological absence or actual feeding.",
+  "all": {
+    "adult_all": {
+      "regions": 74,
+      "divisions": 8,
+      "beta": 0.5962764254949091,
+      "ci": [
+        0.06791141650560761,
+        1.1246414344842106
+      ],
+      "p": 0.03206692078635049
+    },
+    "larva_all": {
+      "regions": 48,
+      "divisions": 8,
+      "beta": 0.39659268566946854,
+      "ci": [
+        -0.4735174858753222,
+        1.2667028572142593
+      ],
+      "p": 0.3168632918699273
+    },
+    "paired": {
+      "regions": 48,
+      "divisions": 8,
+      "adult_beta": 0.19917128897909775,
+      "larva_beta": 0.39659268566946854,
+      "difference": 0.19742139669037076,
+      "difference_ci": [
+        -0.5347789412695276,
+        0.9296217346502691
+      ],
+      "p": 0.5440374936154976
+    },
+    "quartiles": {
+      "near": {
+        "adult_N": 361,
+        "adult_I": 43,
+        "larva_N": 83,
+        "larva_I": 9,
+        "adult_regions": 27,
+        "larva_regions": 22
+      },
+      "far": {
+        "adult_N": 16,
+        "adult_I": 25,
+        "larva_N": 2,
+        "larva_I": 8,
+        "adult_regions": 12,
+        "larva_regions": 3
+      }
+    },
+    "paired_quartiles": {
+      "near": {
+        "adult_N": 342,
+        "adult_I": 40,
+        "larva_N": 83,
+        "larva_I": 9,
+        "regions": 22
+      },
+      "far": {
+        "adult_N": 10,
+        "adult_I": 16,
+        "larva_N": 2,
+        "larva_I": 8,
+        "regions": 3
+      }
+    }
+  },
+  "without_monarch": {
+    "adult_all": {
+      "regions": 73,
+      "divisions": 8,
+      "beta": 0.5964000699790651,
+      "ci": [
+        0.09801423978779089,
+        1.0947859001703395
+      ],
+      "p": 0.02541860898634924
+    },
+    "larva_all": {
+      "regions": 41,
+      "divisions": 8,
+      "beta": 0.47549380779025324,
+      "ci": [
+        -0.252675272103776,
+        1.2036628876842825
+      ],
+      "p": 0.1664767235564623
+    },
+    "paired": {
+      "regions": 41,
+      "divisions": 8,
+      "adult_beta": 0.3003422391545482,
+      "larva_beta": 0.47549380779025324,
+      "difference": 0.17515156863570502,
+      "difference_ci": [
+        -0.6657025868731529,
+        1.0160057241445628
+      ],
+      "p": 0.6373985475970364
+    }
+  },
+  "adult_partner25": {
+    "species": 25,
+    "adult_positive_species": 24,
+    "larval_positive_species": 18,
+    "adult_records": 134192,
+    "larval_records": 743,
+    "both_recorded_cells": 52,
+    "category_table": {
+      "both_mapped": {
+        "cells": 832,
+        "adult_positive": 153,
+        "larva_positive": 48,
+        "both": 48
+      },
+      "larval_only_mapped": {
+        "cells": 577,
+        "adult_positive": 36,
+        "larva_positive": 4,
+        "both": 4
+      },
+      "adult_only_mapped": {
+        "cells": 247,
+        "adult_positive": 3,
+        "larva_positive": 0,
+        "both": 0
+      },
+      "neither_mapped": {
+        "cells": 1319,
+        "adult_positive": 0,
+        "larva_positive": 0,
+        "both": 0
+      }
+    },
+    "note": "European adult partner catalogue incomplete; the 3 recorded adult-only mapped cells are not an adequate contrast for stage mechanism."
+  }
+}

@@ -1,0 +1,404 @@
+{
+  "source_head": "e6f01daff06134f4aff0b9d995bad4925330c157",
+  "workflow_run": 49058241617,
+  "artifact_id": 16652518454,
+  "artifact_zip_sha256": "27c93d0b2fe9af2756744555f90d95df6e101afc95cae14b582275e32ed7dc51",
+  "local_verification": "Downloaded ZIP SHA256 matched the published digest; checked all 26,656 unique cells and exact 18,816 old overlapping counts/categories. Only EAI failed (Adult HTTP429); six geography exclusions unchanged.",
+  "stage_support": {
+    "Adult": {
+      "species": 145,
+      "regions": 75,
+      "cells": 867
+    },
+    "Larva": {
+      "species": 72,
+      "regions": 51,
+      "cells": 205
+    },
+    "both_cells": 198,
+    "either_cells": 874
+  },
+  "geography_excluded": [
+    "GNL",
+    "GRB",
+    "JAP",
+    "MDV",
+    "PHI",
+    "SVA"
+  ],
+  "query_missing": [
+    "EAI"
+  ],
+  "report": {
+    "regions": 119,
+    "cells": 26656,
+    "intro_larval_cells": {
+      "cells": 42,
+      "species": 18,
+      "regions": 28,
+      "records": 818,
+      "without_monarch_cells": 26,
+      "without_monarch_species": 17,
+      "without_monarch_regions": 20
+    },
+    "intro_larval_species": [
+      {
+        "species": "Aglais urticae",
+        "regions": 1,
+        "records": 156
+      },
+      {
+        "species": "Agraulis vanillae",
+        "regions": 2,
+        "records": 68
+      },
+      {
+        "species": "Anteos clorinde",
+        "regions": 1,
+        "records": 1
+      },
+      {
+        "species": "Catopsilia pomona",
+        "regions": 1,
+        "records": 17
+      },
+      {
+        "species": "Colobura dirce",
+        "regions": 1,
+        "records": 1
+      },
+      {
+        "species": "Danaus chrysippus",
+        "regions": 3,
+        "records": 7
+      },
+      {
+        "species": "Danaus plexippus",
+        "regions": 16,
+        "records": 473
+      },
+      {
+        "species": "Elymnias hypermnestra",
+        "regions": 1,
+        "records": 3
+      },
+      {
+        "species": "Junonia orithya",
+        "regions": 1,
+        "records": 1
+      },
+      {
+        "species": "Papilio demoleus",
+        "regions": 6,
+        "records": 27
+      },
+      {
+        "species": "Papilio polytes",
+        "regions": 1,
+        "records": 3
+      },
+      {
+        "species": "Phoebis sennae",
+        "regions": 1,
+        "records": 1
+      },
+      {
+        "species": "Pieris brassicae",
+        "regions": 1,
+        "records": 7
+      },
+      {
+        "species": "Pieris rapae",
+        "regions": 2,
+        "records": 47
+      },
+      {
+        "species": "Pseudozizeeria maha",
+        "regions": 1,
+        "records": 3
+      },
+      {
+        "species": "Vanessa atalanta",
+        "regions": 1,
+        "records": 1
+      },
+      {
+        "species": "Vanessa cardui",
+        "regions": 1,
+        "records": 1
+      },
+      {
+        "species": "Vanessa virginiensis",
+        "regions": 1,
+        "records": 1
+      }
+    ],
+    "adult_thresholds": {
+      "1": {
+        "I": {
+          "cells": 155,
+          "larva_positive": 41,
+          "fraction": 0.2645161290322581
+        },
+        "N": {
+          "cells": 675,
+          "larva_positive": 151,
+          "fraction": 0.2237037037037037
+        },
+        "Z": {
+          "cells": 37,
+          "larva_positive": 6,
+          "fraction": 0.16216216216216217
+        }
+      },
+      "5": {
+        "I": {
+          "cells": 88,
+          "larva_positive": 39,
+          "fraction": 0.4431818181818182
+        },
+        "N": {
+          "cells": 403,
+          "larva_positive": 129,
+          "fraction": 0.3200992555831266
+        },
+        "Z": {
+          "cells": 12,
+          "larva_positive": 5,
+          "fraction": 0.4166666666666667
+        }
+      },
+      "20": {
+        "I": {
+          "cells": 28,
+          "larva_positive": 17,
+          "fraction": 0.6071428571428571
+        },
+        "N": {
+          "cells": 193,
+          "larva_positive": 90,
+          "fraction": 0.46632124352331605
+        },
+        "Z": {
+          "cells": 6,
+          "larva_positive": 5,
+          "fraction": 0.8333333333333334
+        }
+      }
+    },
+    "exploratory_adjusted": {
+      "all": {
+        "n": 830,
+        "species": 141,
+        "regions": 74,
+        "rank": 216,
+        "estimate_probability_difference": 0.041030701184569224,
+        "two_way_cluster_normal_95": [
+          -0.07364563512762126,
+          0.1557070374967597
+        ],
+        "species_with_both_categories": 37,
+        "regions_with_both_categories": 46
+      },
+      "without_monarch": {
+        "n": 802,
+        "species": 140,
+        "regions": 73,
+        "rank": 214,
+        "estimate_probability_difference": 0.03673826393042915,
+        "two_way_cluster_normal_95": [
+          -0.08887614945639224,
+          0.16235267731725053
+        ],
+        "species_with_both_categories": 36,
+        "regions_with_both_categories": 45
+      }
+    },
+    "status": "SHORT_QUERY_VERIFIED_COUNTS_PARTIAL",
+    "eligible_footprints": 120,
+    "complete_regions": 119,
+    "newly_recovered_regions": 35,
+    "complete_region_codes": [
+      "ALD",
+      "ALU",
+      "AND",
+      "ARU",
+      "ASC",
+      "ASP",
+      "ATP",
+      "AZO",
+      "BAH",
+      "BAL",
+      "BER",
+      "BIS",
+      "BOR",
+      "BOU",
+      "CAY",
+      "CGS",
+      "CHH",
+      "CKI",
+      "CNY",
+      "COM",
+      "COO",
+      "COR",
+      "CPI",
+      "CRL",
+      "CRZ",
+      "CTM",
+      "CUB",
+      "CVI",
+      "CYP",
+      "DOM",
+      "DSV",
+      "EAS",
+      "FAL",
+      "FIJ",
+      "FOR",
+      "GAL",
+      "GGI",
+      "GIL",
+      "HAI",
+      "HAW",
+      "HBI",
+      "HMD",
+      "ICE",
+      "IRE",
+      "JAM",
+      "JAW",
+      "JNF",
+      "KEG",
+      "KER",
+      "KRI",
+      "KUR",
+      "KZN",
+      "LDV",
+      "LEE",
+      "LIN",
+      "LSI",
+      "MAQ",
+      "MAU",
+      "MCI",
+      "MCS",
+      "MDG",
+      "MDR",
+      "MOL",
+      "MPE",
+      "MRN",
+      "MRQ",
+      "MRS",
+      "MXI",
+      "NCB",
+      "NFK",
+      "NFL",
+      "NLA",
+      "NNS",
+      "NRU",
+      "NUE",
+      "NWC",
+      "NWG",
+      "NZN",
+      "NZS",
+      "OGA",
+      "PEI",
+      "PHX",
+      "PIT",
+      "PUE",
+      "REU",
+      "ROD",
+      "SAK",
+      "SAM",
+      "SAR",
+      "SCI",
+      "SCS",
+      "SCZ",
+      "SEL",
+      "SEY",
+      "SGE",
+      "SIC",
+      "SOC",
+      "SOL",
+      "SRL",
+      "SSA",
+      "STH",
+      "SUL",
+      "SUM",
+      "TAI",
+      "TAS",
+      "TCI",
+      "TDC",
+      "TOK",
+      "TON",
+      "TRT",
+      "TUA",
+      "TUB",
+      "TUV",
+      "VAN",
+      "VNA",
+      "WAK",
+      "WAL",
+      "WIN",
+      "XMS"
+    ],
+    "errors": 1,
+    "adult_records": 157467,
+    "larval_records": 2902,
+    "verification": {
+      "old_regions_compared": 84,
+      "old_cells_compared": 18816,
+      "old_cells_mismatched": 0,
+      "mismatch_examples": [],
+      "fresh_exact_key_controls": [
+        {
+          "region": "SEL",
+          "stage": "Adult",
+          "match": true,
+          "species_checked": 8,
+          "receipt": {
+            "query": "https://api.gbif.org/v1/occurrence/search?taxonKey=1892729&taxonKey=1912470&taxonKey=1921150&taxonKey=1942947&taxonKey=1951340&taxonKey=5130528&taxonKey=5137839&taxonKey=5977207&year=2001%2C2024&basisOfRecord=HUMAN_OBSERVATION&occurrenceStatus=PRESENT&hasCoordinate=true&hasGeospatialIssue=false&coordinateUncertaintyInMeters=0%2C1000&lifeStage=Adult&limit=0&facet=speciesKey&facetLimit=1000&geometry=POLYGON+%28%28-15.87465+30.13808%2C+-15.85311+30.13725%2C+-15.86029+30.15356%2C+-15.87465+30.13808%29%29",
+            "n": 0,
+            "response_sha256": "773f4adf761d08a4e04ee994d78344a8aa815b05a4fe08de4b70732889b574ed"
+          }
+        },
+        {
+          "region": "SEL",
+          "stage": "Larva",
+          "match": true,
+          "species_checked": 8,
+          "receipt": {
+            "query": "https://api.gbif.org/v1/occurrence/search?taxonKey=1892729&taxonKey=1912470&taxonKey=1921150&taxonKey=1942947&taxonKey=1951340&taxonKey=5130528&taxonKey=5137839&taxonKey=5977207&year=2001%2C2024&basisOfRecord=HUMAN_OBSERVATION&occurrenceStatus=PRESENT&hasCoordinate=true&hasGeospatialIssue=false&coordinateUncertaintyInMeters=0%2C1000&lifeStage=Larva&limit=0&facet=speciesKey&facetLimit=1000&geometry=POLYGON+%28%28-15.87465+30.13808%2C+-15.85311+30.13725%2C+-15.86029+30.15356%2C+-15.87465+30.13808%29%29",
+            "n": 0,
+            "response_sha256": "773f4adf761d08a4e04ee994d78344a8aa815b05a4fe08de4b70732889b574ed"
+          }
+        },
+        {
+          "region": "SUL",
+          "stage": "Adult",
+          "match": true,
+          "species_checked": 8,
+          "receipt": {
+            "query": "https://api.gbif.org/v1/occurrence/search?taxonKey=1892729&taxonKey=1912470&taxonKey=1921150&taxonKey=1942947&taxonKey=1951340&taxonKey=5130528&taxonKey=5137839&taxonKey=5977207&year=2001%2C2024&basisOfRecord=HUMAN_OBSERVATION&occurrenceStatus=PRESENT&hasCoordinate=true&hasGeospatialIssue=false&coordinateUncertaintyInMeters=0%2C1000&lifeStage=Adult&limit=0&facet=speciesKey&facetLimit=1000&geometry=POLYGON+%28%28121.79558+0.42224%2C+123.06887+0.51144%2C+123.26279+0.31334%2C+123.64587+0.28114%2C+124.24606+0.37503%2C+124.90245+0.97533%2C+125.14164+1.42142%2C+125.17054+1.63918%2C+124.97108+1.69467%2C+124.55581+1.36999%2C+124.5881+1.18971%2C+124.58809+1.18968%2C+123.83918+0.82938%2C+123.20308+0.95668%2C+122.84627+0.81468%2C+122.46447+0.99918%2C+121.57277+1.05828%2C+120.95058+1.34247%2C+120.57309+0.77528%2C+120.57306+0.77528%2C+120.28718+0.98967%2C+120.0325+0.71279%2C+119.77811+0.2297%2C+119.8331+-0.08971%2C+119.83306+-0.08972%2C+119.62305+-0.00544%2C+119.8014+-0.12058%2C+119.8631+-0.8439%2C+119.86308+-0.84392%2C+119.86305+-0.84391%2C+119.71857+-0.65364%2C+119.5172+-0.87641%2C+119.3089+-1.2653%2C+119.3533+-1.93891%2C+119.2114+-2.01201%2C+119.1417+-2.45971%2C+118.75922+-2.77419%2C+118.8886+-2.88969%2C+118.9222+-3.56965%2C+119.29577+-3.42696%2C+119.5061+-3.52718%2C+119.6261+-4.1914%2C+119.35201+-5.33639%2C+119.465+-5.56357%2C+119.76858+-5.70886%2C+120.32577+-5.51166%2C+120.4627+-5.62409%2C+120.26604+-5.15279%2C+120.42214+-4.67829%2C+120.40854+-3.2586%2C+120.20024+-2.96499%2C+120.77196+-2.61247%2C+121.0761+-2.75889%2C+121.0714+-3.2017%2C+120.88141+-3.53698%2C+121.6147+-4.06468%2C+121.55311+-4.74667%2C+122.08885+-4.84076%2C+122.10466+-4.52607%2C+122.89554+-4.39637%2C+122.85775+-4.07644%2C+122.68716+-4.14282%2C+122.59945+-3.88361%2C+122.19495+-3.5711%2C+122.47744+-3.1581%2C+121.29804+-1.80309%2C+121.29808+-1.80307%2C+121.66666+-1.92446%2C+121.83666+-1.69137%2C+122.37526+-1.49137%2C+122.81996+-0.91327%2C+123.15308+-0.89666%2C+123.33137+-1.05715%2C+123.44774+-0.83529%2C+123.41135+-0.65362%2C+123.07087+-0.55972%2C+122.72835+-0.6556%2C+122.91529+-0.76577%2C+122.9153+-0.7658%2C+122.91529+-0.76582%2C+122.22388+-0.76112%2C+121.92778+-0.96332%2C+121.62218+-0.80503%2C+121.08308+-1.42362%2C+120.66636+-1.39562%2C+120.51355+-1.00031%2C+120.06604+-0.6131%2C+120.01995+-0.07528%2C+120.24215+0.34503%2C+120.54916+0.53613%2C+121.10137+0.40724%2C+121.53388+0.53804%2C+121.79558+0.42224%29%29&geometry=POLYGON+%28%28122.65139+-5.68635%2C+123.21552+-5.29749%2C+122.97964+-5.1072%2C+123.04555+-4.75747%2C+123.04559+-4.75747%2C+123.20585+-4.84634%2C+123.21274+-4.6975%2C+123.08196+-4.38534%2C+122.9036+-4.48501%2C+122.7428+-5.247%2C+122.56861+-5.507%2C+122.65139+-5.68635%29%29&geometry=POLYGON+%28%28122.28501+-5.38497%2C+122.60555+-5.42026%2C+122.73774+-4.65114%2C+122.3711+-4.75972%2C+122.28501+-5.38497%29%29&geometry=POLYGON+%28%28123.1292+-1.33109%2C+123.16609+-1.62441%2C+123.29276+-1.42077%2C+123.53333+-1.42966%2C+123.45526+-1.23674%2C+123.23057+-1.39892%2C+123.23055+-1.3989%2C+123.19494+-1.2975%2C+123.18665+-1.14753%2C+122.8975+-1.18672%2C+122.86111+-1.58102%2C+123.12915+-1.33107%2C+123.12918+-1.33107%2C+123.1292+-1.33109%29%29&geometry=POLYGON+%28%28126.74059+4.54182%2C+126.69061+4.07002%2C+126.75967+3.98586%2C+126.91604+4.27361%2C+126.74059+4.54182%29%29&geometry=POLYGON+%28%28121.80861+-5.27219%2C+122.01695+-5.47413%2C+122.05994+-5.232%2C+121.91328+-5.05865%2C+121.80861+-5.27219%29%29&geometry=POLYGON+%28%28120.47998+-5.76681%2C+120.4403+-5.9317%2C+120.48199+-6.48335%2C+120.56134+-6.0245%2C+120.47998+-5.76681%29%29&geometry=POLYGON+%28%28123.15386+-4.24165%2C+123.25383+-4.06281%2C+123.08858+-4.00893%2C+122.95783+-4.10029%2C+123.15386+-4.24165%29%29",
+            "n": 0,
+            "response_sha256": "773f4adf761d08a4e04ee994d78344a8aa815b05a4fe08de4b70732889b574ed"
+          }
+        },
+        {
+          "region": "SUL",
+          "stage": "Larva",
+          "match": true,
+          "species_checked": 8,
+          "receipt": {
+            "query": "https://api.gbif.org/v1/occurrence/search?taxonKey=1892729&taxonKey=1912470&taxonKey=1921150&taxonKey=1942947&taxonKey=1951340&taxonKey=5130528&taxonKey=5137839&taxonKey=5977207&year=2001%2C2024&basisOfRecord=HUMAN_OBSERVATION&occurrenceStatus=PRESENT&hasCoordinate=true&hasGeospatialIssue=false&coordinateUncertaintyInMeters=0%2C1000&lifeStage=Larva&limit=0&facet=speciesKey&facetLimit=1000&geometry=POLYGON+%28%28121.79558+0.42224%2C+123.06887+0.51144%2C+123.26279+0.31334%2C+123.64587+0.28114%2C+124.24606+0.37503%2C+124.90245+0.97533%2C+125.14164+1.42142%2C+125.17054+1.63918%2C+124.97108+1.69467%2C+124.55581+1.36999%2C+124.5881+1.18971%2C+124.58809+1.18968%2C+123.83918+0.82938%2C+123.20308+0.95668%2C+122.84627+0.81468%2C+122.46447+0.99918%2C+121.57277+1.05828%2C+120.95058+1.34247%2C+120.57309+0.77528%2C+120.57306+0.77528%2C+120.28718+0.98967%2C+120.0325+0.71279%2C+119.77811+0.2297%2C+119.8331+-0.08971%2C+119.83306+-0.08972%2C+119.62305+-0.00544%2C+119.8014+-0.12058%2C+119.8631+-0.8439%2C+119.86308+-0.84392%2C+119.86305+-0.84391%2C+119.71857+-0.65364%2C+119.5172+-0.87641%2C+119.3089+-1.2653%2C+119.3533+-1.93891%2C+119.2114+-2.01201%2C+119.1417+-2.45971%2C+118.75922+-2.77419%2C+118.8886+-2.88969%2C+118.9222+-3.56965%2C+119.29577+-3.42696%2C+119.5061+-3.52718%2C+119.6261+-4.1914%2C+119.35201+-5.33639%2C+119.465+-5.56357%2C+119.76858+-5.70886%2C+120.32577+-5.51166%2C+120.4627+-5.62409%2C+120.26604+-5.15279%2C+120.42214+-4.67829%2C+120.40854+-3.2586%2C+120.20024+-2.96499%2C+120.77196+-2.61247%2C+121.0761+-2.75889%2C+121.0714+-3.2017%2C+120.88141+-3.53698%2C+121.6147+-4.06468%2C+121.55311+-4.74667%2C+122.08885+-4.84076%2C+122.10466+-4.52607%2C+122.89554+-4.39637%2C+122.85775+-4.07644%2C+122.68716+-4.14282%2C+122.59945+-3.88361%2C+122.19495+-3.5711%2C+122.47744+-3.1581%2C+121.29804+-1.80309%2C+121.29808+-1.80307%2C+121.66666+-1.92446%2C+121.83666+-1.69137%2C+122.37526+-1.49137%2C+122.81996+-0.91327%2C+123.15308+-0.89666%2C+123.33137+-1.05715%2C+123.44774+-0.83529%2C+123.41135+-0.65362%2C+123.07087+-0.55972%2C+122.72835+-0.6556%2C+122.91529+-0.76577%2C+122.9153+-0.7658%2C+122.91529+-0.76582%2C+122.22388+-0.76112%2C+121.92778+-0.96332%2C+121.62218+-0.80503%2C+121.08308+-1.42362%2C+120.66636+-1.39562%2C+120.51355+-1.00031%2C+120.06604+-0.6131%2C+120.01995+-0.07528%2C+120.24215+0.34503%2C+120.54916+0.53613%2C+121.10137+0.40724%2C+121.53388+0.53804%2C+121.79558+0.42224%29%29&geometry=POLYGON+%28%28122.65139+-5.68635%2C+123.21552+-5.29749%2C+122.97964+-5.1072%2C+123.04555+-4.75747%2C+123.04559+-4.75747%2C+123.20585+-4.84634%2C+123.21274+-4.6975%2C+123.08196+-4.38534%2C+122.9036+-4.48501%2C+122.7428+-5.247%2C+122.56861+-5.507%2C+122.65139+-5.68635%29%29&geometry=POLYGON+%28%28122.28501+-5.38497%2C+122.60555+-5.42026%2C+122.73774+-4.65114%2C+122.3711+-4.75972%2C+122.28501+-5.38497%29%29&geometry=POLYGON+%28%28123.1292+-1.33109%2C+123.16609+-1.62441%2C+123.29276+-1.42077%2C+123.53333+-1.42966%2C+123.45526+-1.23674%2C+123.23057+-1.39892%2C+123.23055+-1.3989%2C+123.19494+-1.2975%2C+123.18665+-1.14753%2C+122.8975+-1.18672%2C+122.86111+-1.58102%2C+123.12915+-1.33107%2C+123.12918+-1.33107%2C+123.1292+-1.33109%29%29&geometry=POLYGON+%28%28126.74059+4.54182%2C+126.69061+4.07002%2C+126.75967+3.98586%2C+126.91604+4.27361%2C+126.74059+4.54182%29%29&geometry=POLYGON+%28%28121.80861+-5.27219%2C+122.01695+-5.47413%2C+122.05994+-5.232%2C+121.91328+-5.05865%2C+121.80861+-5.27219%29%29&geometry=POLYGON+%28%28120.47998+-5.76681%2C+120.4403+-5.9317%2C+120.48199+-6.48335%2C+120.56134+-6.0245%2C+120.47998+-5.76681%29%29&geometry=POLYGON+%28%28123.15386+-4.24165%2C+123.25383+-4.06281%2C+123.08858+-4.00893%2C+122.95783+-4.10029%2C+123.15386+-4.24165%29%29",
+            "n": 0,
+            "response_sha256": "773f4adf761d08a4e04ee994d78344a8aa815b05a4fe08de4b70732889b574ed"
+          }
+        }
+      ],
+      "old_coverage_unchanged": true
+    },
+    "limits": [
+      "Current snapshot; geometry footprints retain at least 80% planar area, not exact full regional coverage.",
+      "No biological absences, confirmed larval host feeding, or stage-specific occupancy inferred.",
+      "Provider/annotation differences not controlled; fixed effects and adult-record count describe record composition only."
+    ]
+  }
+}
