@@ -1,0 +1,71 @@
+name: Test named crop and lifeform contributions to stage resource geography
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/map_stage_plant_attributes_20261213.R
+      - scripts/audit_stage_plant_attributes_20261213.py
+      - .github/workflows/chocho-stage-plant-attributes.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  quantity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: bb4d8f00fbdb97fa2d90f606a8c9e7e0620646f2
+          path: _frozen
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: matildabrown/rWCVPdata
+          ref: 65bed76bae9d644ccb6ad200c05f9f5071d89e05
+          path: _wcvp
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable interaction and record sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _quantity_input _quantity_result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/14232301123/zip" > _quantity_input/fao.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16651785287/zip" > _quantity_input/eu.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16656387057/zip" > _quantity_input/dopi.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16656342296/zip" > _quantity_input/globi.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16652518454/zip" > _quantity_input/island.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16656420259/zip" > _quantity_input/provider.zip
+          curl --fail --location --retry 3 --silent --show-error https://raw.githubusercontent.com/joseblanuza/EuPPollNet/54bcb8e23bdc221d930a6d212778103bbbff5287/Data/3_Final_data/Interaction_data.csv.gz -o _quantity_input/eu.csv.gz
+          curl --fail --location --retry 3 --silent --show-error https://raw.githubusercontent.com/globalbioticinteractions/HOSTS/808e0b869f9ec1adf8efff87cf6a395adda103e0/resource.csv -o _quantity_input/hosts.csv
+          curl --fail --location --retry 3 --silent --show-error https://zenodo.org/records/22876365/files/DoPI_dataset_2.0.csv -o _quantity_input/dopi.csv
+          python -m pip install 'pandas>=2.2,<3' 'numpy>=1.26,<3' 'statsmodels>=0.14,<1'
+      - name: Count distinct mapped partner taxa and verify original maps
+        run: |
+          python scripts/prepare_stage_partner_quantity_20261213.py
+          command -v Rscript || (sudo apt-get update -qq && sudo apt-get install -y -qq r-base-core)
+          python scripts/audit_stage_plant_identity_20261213.py prepare
+          python scripts/audit_stage_plant_attributes_20261213.py prepare
+          Rscript scripts/map_stage_plant_attributes_20261213.R _wcvp _quantity_input _frozen _quantity_result
+          python scripts/audit_stage_plant_attributes_20261213.py analyze
+          rm _quantity_result/partner_counts.csv
+      - name: Remove raw inputs
+        if: always()
+        run: rm -rf _quantity_input _frozen _wcvp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chocho-stage-plant-attributes
+          path: _quantity_result/
+          retention-days: 90
+          if-no-files-found: warn
