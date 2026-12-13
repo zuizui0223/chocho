@@ -1,0 +1,365 @@
+{
+  "run_id": 49065048958,
+  "artifact_id": 16655224616,
+  "artifact_zip_sha256": "42523115d4d5f2f028b4cf0fc348532a1ed45092bf095eefd085d885dfafcbd5",
+  "report": {
+    "status": "SOURCE_SCREEN_COMPLETE",
+    "denominators": {
+      "scope_cells": 42,
+      "scope_species": 18,
+      "scope_regions": 28,
+      "expected_records": 818,
+      "retrieved_records": 818,
+      "complete_query_cells": 42,
+      "count_identical_cells": 42,
+      "inat_ids_requested": 663,
+      "inat_ids_recovered": 663,
+      "events_with_host_field": 15,
+      "events_with_description": 157
+    },
+    "all_resolved_mentions": {
+      "rows": 19,
+      "events": 14,
+      "cells": 7,
+      "butterflies": 4,
+      "regions": 6,
+      "plants": 8
+    },
+    "by_tier": {
+      "structured_host_plant_candidate": {
+        "resolved": {
+          "rows": 5,
+          "events": 5,
+          "cells": 3,
+          "butterflies": 1,
+          "regions": 3,
+          "plants": 2
+        },
+        "introduced": {
+          "rows": 3,
+          "events": 3,
+          "cells": 1,
+          "butterflies": 1,
+          "regions": 1,
+          "plants": 1
+        },
+        "native": {
+          "rows": 0,
+          "events": 0,
+          "cells": 0,
+          "butterflies": 0,
+          "regions": 0,
+          "plants": 0
+        },
+        "introduced_known_HOSTS": {
+          "rows": 3,
+          "events": 3,
+          "cells": 1,
+          "butterflies": 1,
+          "regions": 1,
+          "plants": 1
+        }
+      },
+      "gbif_host_association_candidate": {
+        "resolved": {
+          "rows": 0,
+          "events": 0,
+          "cells": 0,
+          "butterflies": 0,
+          "regions": 0,
+          "plants": 0
+        },
+        "introduced": {
+          "rows": 0,
+          "events": 0,
+          "cells": 0,
+          "butterflies": 0,
+          "regions": 0,
+          "plants": 0
+        },
+        "native": {
+          "rows": 0,
+          "events": 0,
+          "cells": 0,
+          "butterflies": 0,
+          "regions": 0,
+          "plants": 0
+        },
+        "introduced_known_HOSTS": {
+          "rows": 0,
+          "events": 0,
+          "cells": 0,
+          "butterflies": 0,
+          "regions": 0,
+          "plants": 0
+        }
+      },
+      "explicit_feeding_text_candidate": {
+        "resolved": {
+          "rows": 0,
+          "events": 0,
+          "cells": 0,
+          "butterflies": 0,
+          "regions": 0,
+          "plants": 0
+        },
+        "introduced": {
+          "rows": 0,
+          "events": 0,
+          "cells": 0,
+          "butterflies": 0,
+          "regions": 0,
+          "plants": 0
+        },
+        "native": {
+          "rows": 0,
+          "events": 0,
+          "cells": 0,
+          "butterflies": 0,
+          "regions": 0,
+          "plants": 0
+        },
+        "introduced_known_HOSTS": {
+          "rows": 0,
+          "events": 0,
+          "cells": 0,
+          "butterflies": 0,
+          "regions": 0,
+          "plants": 0
+        }
+      },
+      "description_plant_mention": {
+        "resolved": {
+          "rows": 14,
+          "events": 10,
+          "cells": 7,
+          "butterflies": 4,
+          "regions": 6,
+          "plants": 8
+        },
+        "introduced": {
+          "rows": 8,
+          "events": 8,
+          "cells": 6,
+          "butterflies": 3,
+          "regions": 6,
+          "plants": 4
+        },
+        "native": {
+          "rows": 2,
+          "events": 2,
+          "cells": 1,
+          "butterflies": 1,
+          "regions": 1,
+          "plants": 1
+        },
+        "introduced_known_HOSTS": {
+          "rows": 7,
+          "events": 7,
+          "cells": 5,
+          "butterflies": 2,
+          "regions": 5,
+          "plants": 3
+        }
+      }
+    },
+    "strict_group_witnesses": [
+      {
+        "butterfly": "Danaus plexippus",
+        "region": "NLA",
+        "plant": "Calotropis procera",
+        "origin": "introduced",
+        "tier": "structured_host_plant_candidate",
+        "known_HOSTS_pair": true,
+        "records": 3,
+        "example_public_source": "https://www.inaturalist.org/observations/148260189"
+      }
+    ],
+    "limits": [
+      "Observed field or text is a candidate, not verified actual feeding unless the source has been manually checked.",
+      "Description mention alone is not host use. Structured host relation alone does not establish observed feeding.",
+      "WCVP origin is botanical-region classification; original HOSTS exact insect-name lookup may miss synonyms.",
+      "No estimates of host preference, performance, reproduction or population establishment.",
+      "Public source links are limited to one witness per candidate group; no coordinates, observer details or raw text republished."
+    ],
+    "stage_grades": {
+      "gbif_explicit_larva_only": 155,
+      "source_larva_consistent": 663
+    },
+    "gbif_returned_stage_payload_counts": {
+      "\"Caterpillar\"": 104,
+      "\"Larva\"": 714
+    },
+    "inat_annotation_value_counts": {
+      "6": 663,
+      "NONE": 155
+    },
+    "source_taxon_exact_or_infraspecific_matches": 595,
+    "review_witnesses": [
+      {
+        "butterfly": "Agraulis vanillae",
+        "region": "HAW",
+        "plant": "Coccinia grandis",
+        "origin": "introduced",
+        "tier": "description_plant_mention",
+        "stage_grade": "source_larva_consistent",
+        "source_taxon_match": false,
+        "known_HOSTS_pair": false,
+        "records": 1,
+        "example_public_source": "https://www.inaturalist.org/observations/163778443"
+      },
+      {
+        "butterfly": "Danaus plexippus",
+        "region": "NLA",
+        "plant": "Calotropis procera",
+        "origin": "introduced",
+        "tier": "description_plant_mention",
+        "stage_grade": "source_larva_consistent",
+        "source_taxon_match": true,
+        "known_HOSTS_pair": true,
+        "records": 2,
+        "example_public_source": "https://www.inaturalist.org/observations/107427446"
+      },
+      {
+        "butterfly": "Danaus plexippus",
+        "region": "NLA",
+        "plant": "Calotropis procera",
+        "origin": "introduced",
+        "tier": "structured_host_plant_candidate",
+        "stage_grade": "source_larva_consistent",
+        "source_taxon_match": true,
+        "known_HOSTS_pair": true,
+        "records": 3,
+        "example_public_source": "https://www.inaturalist.org/observations/148260189"
+      },
+      {
+        "butterfly": "Danaus plexippus",
+        "region": "NZN",
+        "plant": "Gomphocarpus fruticosus",
+        "origin": "introduced",
+        "tier": "description_plant_mention",
+        "stage_grade": "source_larva_consistent",
+        "source_taxon_match": true,
+        "known_HOSTS_pair": true,
+        "records": 1,
+        "example_public_source": "https://www.inaturalist.org/observations/149290102"
+      },
+      {
+        "butterfly": "Danaus plexippus",
+        "region": "NZN",
+        "plant": "Gomphocarpus physocarpus",
+        "origin": "unresolved_origin",
+        "tier": "description_plant_mention",
+        "stage_grade": "source_larva_consistent",
+        "source_taxon_match": true,
+        "known_HOSTS_pair": true,
+        "records": 1,
+        "example_public_source": "https://www.inaturalist.org/observations/108004891"
+      },
+      {
+        "butterfly": "Danaus plexippus",
+        "region": "NZN",
+        "plant": "Gomphocarpus physocarpus",
+        "origin": "unresolved_origin",
+        "tier": "structured_host_plant_candidate",
+        "stage_grade": "source_larva_consistent",
+        "source_taxon_match": true,
+        "known_HOSTS_pair": true,
+        "records": 1,
+        "example_public_source": "https://www.inaturalist.org/observations/40732239"
+      },
+      {
+        "butterfly": "Danaus plexippus",
+        "region": "NZS",
+        "plant": "Gomphocarpus fruticosus",
+        "origin": "introduced",
+        "tier": "description_plant_mention",
+        "stage_grade": "source_larva_consistent",
+        "source_taxon_match": true,
+        "known_HOSTS_pair": true,
+        "records": 1,
+        "example_public_source": "https://www.inaturalist.org/observations/10080928"
+      },
+      {
+        "butterfly": "Danaus plexippus",
+        "region": "NZS",
+        "plant": "Gomphocarpus physocarpus",
+        "origin": "unresolved_origin",
+        "tier": "structured_host_plant_candidate",
+        "stage_grade": "source_larva_consistent",
+        "source_taxon_match": true,
+        "known_HOSTS_pair": true,
+        "records": 1,
+        "example_public_source": "https://www.inaturalist.org/observations/39484946"
+      },
+      {
+        "butterfly": "Danaus plexippus",
+        "region": "PUE",
+        "plant": "Calotropis procera",
+        "origin": "introduced",
+        "tier": "description_plant_mention",
+        "stage_grade": "source_larva_consistent",
+        "source_taxon_match": true,
+        "known_HOSTS_pair": true,
+        "records": 1,
+        "example_public_source": "https://www.inaturalist.org/observations/85052200"
+      },
+      {
+        "butterfly": "Papilio demoleus",
+        "region": "CAY",
+        "plant": "Citrus reticulata",
+        "origin": "unresolved_origin",
+        "tier": "description_plant_mention",
+        "stage_grade": "source_larva_consistent",
+        "source_taxon_match": true,
+        "known_HOSTS_pair": true,
+        "records": 2,
+        "example_public_source": "https://www.inaturalist.org/observations/324216442"
+      },
+      {
+        "butterfly": "Papilio demoleus",
+        "region": "CAY",
+        "plant": "Triphasia trifolia",
+        "origin": "introduced",
+        "tier": "description_plant_mention",
+        "stage_grade": "source_larva_consistent",
+        "source_taxon_match": true,
+        "known_HOSTS_pair": true,
+        "records": 2,
+        "example_public_source": "https://www.inaturalist.org/observations/324216442"
+      },
+      {
+        "butterfly": "Papilio demoleus",
+        "region": "CAY",
+        "plant": "Zanthoxylum flavum",
+        "origin": "native",
+        "tier": "description_plant_mention",
+        "stage_grade": "source_larva_consistent",
+        "source_taxon_match": true,
+        "known_HOSTS_pair": false,
+        "records": 2,
+        "example_public_source": "https://www.inaturalist.org/observations/324216442"
+      },
+      {
+        "butterfly": "Pieris rapae",
+        "region": "NZN",
+        "plant": "Sinapis alba",
+        "origin": "unresolved_origin",
+        "tier": "description_plant_mention",
+        "stage_grade": "source_larva_consistent",
+        "source_taxon_match": true,
+        "known_HOSTS_pair": true,
+        "records": 1,
+        "example_public_source": "https://www.inaturalist.org/observations/200136774"
+      }
+    ],
+    "stage_consistent_named_plant_candidates": {
+      "rows": 18,
+      "events": 13,
+      "cells": 6,
+      "butterflies": 3,
+      "regions": 5,
+      "plants": 7
+    }
+  }
+}

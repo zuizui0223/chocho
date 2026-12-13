@@ -1,0 +1,53 @@
+name: Join larval witnesses to original local HOSTS reports
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/audit_larval_local_hosts_overlap_20261213.py
+      - .github/workflows/chocho-larval-local-hosts-overlap-20261213.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  local-hosts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 59766635d71063886d1765740bfeca3ff78daa30
+          path: _old_locality
+          persist-credentials: false
+          sparse-checkout: |
+            data/frozen/HOSTS_locality_WGSRPD3_strict_crosswalk_20261116.csv
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover exact original source and immutable result archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _local_input
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16652518454/zip" > _local_input/repair.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/14232301123/zip" > _local_input/hosts.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16655224616/zip" > _local_input/witness.zip
+          curl --fail --location --retry 3 --silent --show-error https://raw.githubusercontent.com/globalbioticinteractions/HOSTS/808e0b869f9ec1adf8efff87cf6a395adda103e0/resource.csv -o _local_input/hosts.csv
+      - name: Join exact species-region reports and inspect representative original observations
+        run: |
+          python -m py_compile scripts/audit_larval_local_hosts_overlap_20261213.py
+          python -u scripts/audit_larval_local_hosts_overlap_20261213.py --repair _local_input/repair.zip --host _local_input/hosts.zip --witness _local_input/witness.zip --raw _local_input/hosts.csv --crosswalk _old_locality/data/frozen/HOSTS_locality_WGSRPD3_strict_crosswalk_20261116.csv
+      - name: Remove source input copies
+        if: always()
+        run: rm -rf _local_input _old_locality
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chocho-larval-local-hosts-overlap
+          path: _host_review/
+          retention-days: 90
+          if-no-files-found: warn
