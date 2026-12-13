@@ -1,0 +1,60 @@
+name: Audit expanded adult resource maps and shared-source sensitivity
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/audit_three_source_adult_map_20261213.py
+      - .github/workflows/chocho-adult-map-source-sensitivity.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source-sensitivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: matildabrown/rWCVPdata
+          ref: 65bed76bae9d644ccb6ad200c05f9f5071d89e05
+          path: _wcvp
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover verified aggregate archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _union_input _union_result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16651785287/zip" > _union_input/eu.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16656387057/zip" > _union_input/dopi.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16656342296/zip" > _union_input/globi.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16652518454/zip" > _union_input/island.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16656420259/zip" > _union_input/provider.zip
+          python -m pip install 'pandas>=2.2,<3' 'numpy>=1.26,<3'
+      - name: Verify all-source union; prepare restricted GloBI inputs
+        run: |
+          python scripts/audit_three_source_adult_map_20261213.py --eu _union_input/eu.zip --dopi _union_input/dopi.zip --globi _union_input/globi.zip --island _union_input/island.zip --provider _union_input/provider.zip --out _union_result
+          mv _union_result/non_inat_non_EU_DoPI_input.csv.gz _union_input/restricted.csv.gz
+          mv _union_result/map_union_support.json _union_result/before_restricted.json
+      - name: Re-map excluding explicit shared namespaces
+        run: |
+          command -v Rscript || (sudo apt-get update -qq && sudo apt-get install -y -qq r-base-core)
+          Rscript scripts/map_adult_flower_partners_20261213.R _union_input/restricted.csv.gz _wcvp provenance/reviewer_defenses/results/host_forecast_validation_20261029/forecast_all_225_disposition.csv _union_result/restricted
+          python scripts/audit_three_source_adult_map_20261213.py --eu _union_input/eu.zip --dopi _union_input/dopi.zip --globi _union_input/globi.zip --island _union_input/island.zip --provider _union_input/provider.zip --out _union_result --subset-map _union_result/restricted/adult_partner_resource_cells.csv
+          rm _union_result/non_inat_non_EU_DoPI_input.csv.gz
+      - name: Remove source archives
+        if: always()
+        run: rm -rf _union_input _wcvp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chocho-adult-map-source-sensitivity
+          path: _union_result/
+          retention-days: 90
+          if-no-files-found: warn
