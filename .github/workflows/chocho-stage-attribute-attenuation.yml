@@ -1,0 +1,36 @@
+name: Replay common-species crop and lifeform attenuation
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/audit_stage_attribute_attenuation_20261213.py
+      - .github/workflows/chocho-stage-attribute-attenuation.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact attribute result and replay fixed 19 species
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _attribute_input _attribute_replay
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16658483096/zip" > _attribute_input/result.zip
+          python -m pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3'
+          python scripts/audit_stage_attribute_attenuation_20261213.py --source _attribute_input/result.zip --out _attribute_replay/summary.json
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: chocho-stage-attribute-attenuation
+          path: _attribute_replay/
+          retention-days: 90

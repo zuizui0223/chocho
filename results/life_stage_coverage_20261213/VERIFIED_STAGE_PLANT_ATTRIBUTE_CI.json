@@ -1,0 +1,687 @@
+{
+  "run_id": 49071910839,
+  "job_id": 150947223550,
+  "source_head": "764be18898db68b0187510f152554c0d01fa5b1b",
+  "artifact_id": 16658483096,
+  "artifact_sha256": "02ffe002661e9cea5007fa8565aaee09e8fd7ce22bd247f15878fb97130eab5d",
+  "conclusion": "success",
+  "local_verified": true,
+  "local_fixed19": {
+    "species": 19,
+    "unmatched_minus_joint": {
+      "mean": 0.028571202541434117,
+      "ci_rounded": [
+        0.01726786,
+        0.04117969
+      ]
+    },
+    "native_minus_native_crop": {
+      "mean": 0.01154102334568301,
+      "ci_rounded": [
+        0.00433119,
+        0.01927526
+      ]
+    },
+    "native_minus_joint": {
+      "mean": 0.016898404990192913,
+      "ci_rounded": [
+        0.00615401,
+        0.02854978
+      ]
+    },
+    "native_lifeform_minus_joint": {
+      "mean": 0.012688852556068515,
+      "ci_rounded": [
+        0.0058197,
+        0.02058351
+      ]
+    },
+    "listed_component_ratio": 0.5964915790082034
+  },
+  "report": {
+    "status": "EXPLORATORY_CROP_AND_LIFEFORM_DIAGNOSTIC",
+    "species": 26,
+    "memberships": 1246,
+    "unique_plants": 675,
+    "fao_source": {
+      "exact_labels": 179,
+      "resolved_exact_labels": 142,
+      "resolved_unique_plant_ids": 141,
+      "unresolved_labels": [
+        "Allium ampeloprasum",
+        "Allium porrum",
+        "Annona reticulate",
+        "Apium graveolens",
+        "Carya illinoensis",
+        "Chrysanthemum cinerariaefolium",
+        "Citrus aurantifolia",
+        "Citrus aurantium",
+        "Citrus bergamia",
+        "Citrus limetta",
+        "Citrus limon",
+        "Citrus paradisi",
+        "Citrus sinensis",
+        "Cochlearia armoracia",
+        "Cymbopogon citrates",
+        "Cynara scolymus",
+        "Echinochloa esculenta",
+        "Eugenia aromatica",
+        "Indigofera tinctoria",
+        "Lepidium sativum",
+        "Lopmoea batatas",
+        "Maranta arundinacea",
+        "Musa paradisiaca",
+        "Musa sapientum",
+        "Panicum miliaceum",
+        "Phaseolus and",
+        "Pimpinella anisum",
+        "Prunus dulcis",
+        "Raphanus sativus",
+        "Solamum tuberosum",
+        "Solanum melongena",
+        "Sorghum bicolor",
+        "Sorghum bicolour",
+        "Tragopogon porrifolius",
+        "Triticum durum",
+        "Triticum spelta",
+        "Xanthosoma sagittifolium"
+      ],
+      "genus_wildcards": 40
+    },
+    "primary_full_gap": {
+      "n": 26,
+      "mean": 0.033374359254466364,
+      "ci": [
+        0.01725935646579192,
+        0.049051662097935926
+      ],
+      "positive": 20,
+      "negative": 6
+    },
+    "crop": {
+      "listed_exact": {
+        "A_listed_memberships": 22,
+        "L_listed_memberships": 64,
+        "A_total_memberships": 778,
+        "L_total_memberships": 493,
+        "species_with_A_listed": 10,
+        "species_with_L_listed": 17,
+        "A_share": {
+          "n": 26,
+          "mean": 0.021549339973399837,
+          "ci": [
+            0.008875156904483705,
+            0.03830177447928772
+          ],
+          "positive": 10,
+          "negative": 0
+        },
+        "L_share": {
+          "n": 26,
+          "mean": 0.13088170402008564,
+          "ci": [
+            0.08385625626352586,
+            0.1800012702753658
+          ],
+          "positive": 17,
+          "negative": 0
+        },
+        "gap_share": {
+          "n": 26,
+          "mean": 0.10933236404668581,
+          "ci": [
+            0.05790994840071624,
+            0.16197760712545098
+          ],
+          "positive": 16,
+          "negative": 3
+        },
+        "full_gap": {
+          "n": 26,
+          "mean": 0.033374359254466364,
+          "ci": [
+            0.017171564926731688,
+            0.048990111333424465
+          ],
+          "positive": 20,
+          "negative": 6
+        },
+        "listed_contribution_gap": {
+          "n": 26,
+          "mean": 0.019907524250083686,
+          "ci": [
+            0.01120960477077164,
+            0.029248975606910733
+          ],
+          "positive": 16,
+          "negative": 3
+        },
+        "unlisted_contribution_gap": {
+          "n": 26,
+          "mean": 0.01346683500438268,
+          "ci": [
+            0.0019258733178057377,
+            0.025639228190597458
+          ],
+          "positive": 18,
+          "negative": 8
+        },
+        "renormalized_gap": {
+          "n": 26,
+          "mean": 0.021151700736850514,
+          "ci": [
+            0.008008458178421461,
+            0.034578212432063195
+          ],
+          "positive": 20,
+          "negative": 6
+        },
+        "same_species_full_gap": {
+          "n": 26,
+          "mean": 0.033374359254466364,
+          "ci": [
+            0.01721707171644318,
+            0.04894858899209434
+          ],
+          "positive": 20,
+          "negative": 6
+        },
+        "paired_full_minus_renormalized": {
+          "n": 26,
+          "mean": 0.012222658517615856,
+          "ci": [
+            0.006346995690450485,
+            0.01872022172707997
+          ],
+          "positive": 15,
+          "negative": 4
+        },
+        "excluded_no_unlisted_stage": []
+      },
+      "listed_wildcard": {
+        "A_listed_memberships": 116,
+        "L_listed_memberships": 98,
+        "A_total_memberships": 778,
+        "L_total_memberships": 493,
+        "species_with_A_listed": 24,
+        "species_with_L_listed": 21,
+        "A_share": {
+          "n": 26,
+          "mean": 0.15614591121987464,
+          "ci": [
+            0.11906179508742655,
+            0.19846655602414687
+          ],
+          "positive": 24,
+          "negative": 0
+        },
+        "L_share": {
+          "n": 26,
+          "mean": 0.2039707945984594,
+          "ci": [
+            0.14650216347270753,
+            0.26495957483525084
+          ],
+          "positive": 21,
+          "negative": 0
+        },
+        "gap_share": {
+          "n": 26,
+          "mean": 0.047824883378584766,
+          "ci": [
+            -0.012286102812861088,
+            0.11143352397151136
+          ],
+          "positive": 15,
+          "negative": 11
+        },
+        "full_gap": {
+          "n": 26,
+          "mean": 0.033374359254466364,
+          "ci": [
+            0.017129744029336515,
+            0.049084251659848574
+          ],
+          "positive": 20,
+          "negative": 6
+        },
+        "listed_contribution_gap": {
+          "n": 26,
+          "mean": 0.014082450781825899,
+          "ci": [
+            0.003662414293766672,
+            0.02457679780658052
+          ],
+          "positive": 16,
+          "negative": 10
+        },
+        "unlisted_contribution_gap": {
+          "n": 26,
+          "mean": 0.019291908472640465,
+          "ci": [
+            0.00787554824217692,
+            0.031240972723036615
+          ],
+          "positive": 19,
+          "negative": 7
+        },
+        "renormalized_gap": {
+          "n": 26,
+          "mean": 0.025344967166464324,
+          "ci": [
+            0.011775735867259132,
+            0.03894813486314933
+          ],
+          "positive": 21,
+          "negative": 5
+        },
+        "same_species_full_gap": {
+          "n": 26,
+          "mean": 0.033374359254466364,
+          "ci": [
+            0.017101107961913588,
+            0.04877723141345234
+          ],
+          "positive": 20,
+          "negative": 6
+        },
+        "paired_full_minus_renormalized": {
+          "n": 26,
+          "mean": 0.00802939208800203,
+          "ci": [
+            0.0008888610055879495,
+            0.015665416518537367
+          ],
+          "positive": 16,
+          "negative": 10
+        },
+        "excluded_no_unlisted_stage": []
+      }
+    },
+    "lifeform": {
+      "A": {
+        "known_memberships": 738,
+        "all_memberships": 778,
+        "raw_primary_label_counts": {
+          "perennial": 384,
+          "subshrub": 109,
+          "annual": 82,
+          "biennial": 55,
+          "UNKNOWN": 40,
+          "shrub": 38,
+          "tuberous geophyte": 17,
+          "scrambling annual": 10,
+          "tree": 9,
+          "bulbous geophyte": 8,
+          "hemiparasitic annual": 6,
+          "scrambling shrub": 6,
+          "climbing annual": 3,
+          "succulent annual": 2,
+          "succulent subshrub": 2,
+          "rhizomatous geophyte": 2,
+          "climbing perennial": 2,
+          "scrambling perennial": 1,
+          "hemiparasitic biennial": 1,
+          "climbing tuberous geophyte": 1
+        },
+        "equal_species_mean_shares": {
+          "UNKNOWN": 0.05937754603068386,
+          "annual": 0.07089810977022226,
+          "biennial": 0.05605490100246109,
+          "bulbous geophyte": 0.006293964712437434,
+          "climbing annual": 0.002763340263340263,
+          "climbing perennial": 0.0015639009946410325,
+          "climbing tuberous geophyte": 0.0009615384615384616,
+          "hemiparasitic annual": 0.010723788205177784,
+          "hemiparasitic biennial": 0.000591715976331361,
+          "perennial": 0.45712805391690586,
+          "rhizomatous geophyte": 0.0015779092702169625,
+          "scrambling annual": 0.017278796998992544,
+          "scrambling perennial": 0.00641025641025641,
+          "scrambling shrub": 0.007232745336502044,
+          "shrub": 0.0731632217778656,
+          "subshrub": 0.1762693257594964,
+          "succulent annual": 0.0039447731755424065,
+          "succulent subshrub": 0.009368836291913214,
+          "tree": 0.00997271431878885,
+          "tuberous geophyte": 0.028424561326686065
+        }
+      },
+      "L": {
+        "known_memberships": 475,
+        "all_memberships": 493,
+        "raw_primary_label_counts": {
+          "perennial": 168,
+          "annual": 121,
+          "shrub": 60,
+          "biennial": 44,
+          "subshrub": 26,
+          "tree": 25,
+          "UNKNOWN": 18,
+          "scrambling annual": 13,
+          "climbing perennial": 6,
+          "climbing annual": 3,
+          "scrambling subshrub": 2,
+          "bulbous geophyte": 2,
+          "climbing shrub": 1,
+          "liana": 1,
+          "rhizomatous geophyte": 1,
+          "tuberous geophyte": 1,
+          "scrambling tuberous geophyte": 1
+        },
+        "equal_species_mean_shares": {
+          "UNKNOWN": 0.007407899316687123,
+          "annual": 0.17148790055549729,
+          "biennial": 0.05249425783836818,
+          "bulbous geophyte": 0.002464002464002464,
+          "climbing annual": 0.002841076370488135,
+          "climbing perennial": 0.01994159231001336,
+          "climbing shrub": 0.0005060728744939271,
+          "liana": 0.0010395010395010396,
+          "perennial": 0.6029447994571219,
+          "rhizomatous geophyte": 0.0007396449704142013,
+          "scrambling annual": 0.019468563586210644,
+          "scrambling subshrub": 0.0015455739139949667,
+          "scrambling tuberous geophyte": 0.0003770739064856712,
+          "shrub": 0.05569602820436353,
+          "subshrub": 0.03927820768139892,
+          "tree": 0.02139073160447297,
+          "tuberous geophyte": 0.0003770739064856712
+        }
+      }
+    },
+    "matched": {
+      "native": {
+        "n": 25,
+        "support_gate": true,
+        "total_weight": 270,
+        "contrasts": {
+          "D": {
+            "n": 25,
+            "mean": 0.0246544940487695,
+            "ci": [
+              0.007002724682099859,
+              0.041765046009345
+            ],
+            "positive": 18,
+            "negative": 7
+          },
+          "Dm": {
+            "n": 25,
+            "mean": 0.0448228654245439,
+            "ci": [
+              0.009399241458134304,
+              0.08154627750458328
+            ],
+            "positive": 17,
+            "negative": 8
+          },
+          "Dg": {
+            "n": 25,
+            "mean": 0.0381010898925948,
+            "ci": [
+              0.009244288624547252,
+              0.06807335334303502
+            ],
+            "positive": 18,
+            "negative": 7
+          },
+          "native_fraction": {
+            "n": 25,
+            "mean": 0.010634619497218022,
+            "ci": [
+              -0.00142222939207709,
+              0.02310311306294998
+            ],
+            "positive": 12,
+            "negative": 13
+          },
+          "same_species_unmatched_D": {
+            "n": 25,
+            "mean": 0.034908448899827735,
+            "ci": [
+              0.017556305038821118,
+              0.05144878248901659
+            ],
+            "positive": 19,
+            "negative": 6
+          }
+        }
+      },
+      "native_crop": {
+        "n": 25,
+        "support_gate": true,
+        "total_weight": 243,
+        "contrasts": {
+          "D": {
+            "n": 25,
+            "mean": 0.011599251164842417,
+            "ci": [
+              -0.0029117102382947473,
+              0.026507921853352847
+            ],
+            "positive": 17,
+            "negative": 8
+          },
+          "Dm": {
+            "n": 25,
+            "mean": 0.02037783985764334,
+            "ci": [
+              -0.009410248932832724,
+              0.052996774026930454
+            ],
+            "positive": 14,
+            "negative": 11
+          },
+          "Dg": {
+            "n": 25,
+            "mean": 0.01778520073641619,
+            "ci": [
+              -0.0061301206808187896,
+              0.0435405272564294
+            ],
+            "positive": 14,
+            "negative": 11
+          },
+          "native_fraction": {
+            "n": 25,
+            "mean": 0.014195265901218801,
+            "ci": [
+              0.0009226674823297169,
+              0.02807653930499702
+            ],
+            "positive": 14,
+            "negative": 11
+          },
+          "same_species_unmatched_D": {
+            "n": 25,
+            "mean": 0.034908448899827735,
+            "ci": [
+              0.01762299364581813,
+              0.05142018653192196
+            ],
+            "positive": 19,
+            "negative": 6
+          }
+        }
+      },
+      "lifeform": {
+        "n": 22,
+        "support_gate": true,
+        "total_weight": 207,
+        "contrasts": {
+          "D": {
+            "n": 22,
+            "mean": 0.020562099455481552,
+            "ci": [
+              0.0038781085873632977,
+              0.03676039565614068
+            ],
+            "positive": 16,
+            "negative": 6
+          },
+          "Dm": {
+            "n": 22,
+            "mean": 0.022622259333209348,
+            "ci": [
+              -0.014701292559465862,
+              0.0582040199077468
+            ],
+            "positive": 14,
+            "negative": 8
+          },
+          "Dg": {
+            "n": 22,
+            "mean": 0.022246288486570096,
+            "ci": [
+              -0.006707724917904867,
+              0.05073923485647434
+            ],
+            "positive": 16,
+            "negative": 6
+          },
+          "native_fraction": {
+            "n": 22,
+            "mean": 0.008643351519754207,
+            "ci": [
+              -0.012360596192409553,
+              0.0295731178766798
+            ],
+            "positive": 12,
+            "negative": 10
+          },
+          "same_species_unmatched_D": {
+            "n": 22,
+            "mean": 0.032629481729607994,
+            "ci": [
+              0.015082771334907303,
+              0.04943300307684891
+            ],
+            "positive": 17,
+            "negative": 5
+          }
+        }
+      },
+      "native_lifeform": {
+        "n": 21,
+        "support_gate": true,
+        "total_weight": 162,
+        "contrasts": {
+          "D": {
+            "n": 21,
+            "mean": 0.01698159492765826,
+            "ci": [
+              -0.0008277061344762229,
+              0.034432175251097756
+            ],
+            "positive": 14,
+            "negative": 7
+          },
+          "Dm": {
+            "n": 21,
+            "mean": 0.02034394137212682,
+            "ci": [
+              -0.013669409982084603,
+              0.053066942730934555
+            ],
+            "positive": 12,
+            "negative": 9
+          },
+          "Dg": {
+            "n": 21,
+            "mean": 0.019731417968968563,
+            "ci": [
+              -0.007835753382731894,
+              0.0465505755022024
+            ],
+            "positive": 14,
+            "negative": 7
+          },
+          "native_fraction": {
+            "n": 21,
+            "mean": 0.005152761711092234,
+            "ci": [
+              -0.008881141867859273,
+              0.01949216093459831
+            ],
+            "positive": 11,
+            "negative": 10
+          },
+          "same_species_unmatched_D": {
+            "n": 21,
+            "mean": 0.03355444361612051,
+            "ci": [
+              0.014933455952607196,
+              0.050881442627996584
+            ],
+            "positive": 16,
+            "negative": 5
+          }
+        }
+      },
+      "native_lifeform_crop": {
+        "n": 19,
+        "support_gate": true,
+        "total_weight": 146,
+        "contrasts": {
+          "D": {
+            "n": 19,
+            "mean": 0.0002716394345925412,
+            "ci": [
+              -0.015506674921788102,
+              0.01626861700009503
+            ],
+            "positive": 11,
+            "negative": 8
+          },
+          "Dm": {
+            "n": 19,
+            "mean": -0.012808554084020294,
+            "ci": [
+              -0.04096058648157949,
+              0.014388254047909511
+            ],
+            "positive": 8,
+            "negative": 11
+          },
+          "Dg": {
+            "n": 19,
+            "mean": -0.0075523172534531615,
+            "ci": [
+              -0.0301619254501505,
+              0.01467083060970398
+            ],
+            "positive": 9,
+            "negative": 10
+          },
+          "native_fraction": {
+            "n": 19,
+            "mean": 0.01102889864468757,
+            "ci": [
+              -0.005628326066231267,
+              0.028023850234749015
+            ],
+            "positive": 11,
+            "negative": 8
+          },
+          "same_species_unmatched_D": {
+            "n": 19,
+            "mean": 0.02884284197602666,
+            "ci": [
+              0.00970407551720601,
+              0.04690230196070883
+            ],
+            "positive": 14,
+            "negative": 5
+          }
+        }
+      }
+    },
+    "limits": [
+      "FAO listed means named in the fixed agricultural crop list, not all cultivation, ornamental uses or introduction pathways. Unlisted is not verified uncultivated. Genus wildcard based on accepted WCVP genus is sensitivity only.",
+      "Crop contribution partitions the original mean over the fixed lists; removal changes list denominators. Neither is causal attribution.",
+      "Lifeform uses the primary WCVP descriptor; unknown remains unknown. Not actual dispersal traits, performance, measured flower abundance or host preference.",
+      "Species bootstrap holds the observed lists and geographic units fixed, not phylogenetically corrected. Matching selects common-support subsets. No generalization to all butterflies."
+    ]
+  }
+}
