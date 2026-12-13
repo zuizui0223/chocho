@@ -1,0 +1,3 @@
+# Quantity reconstruction encoding repair
+
+Initial workflow 49068599538 failed before any new richness analysis: UnicodeDecodeError (byte 0x8c) at line 20 of the EuPPollNet gzip CSV read, after all three raw source hashes had passed. Preserve exact source bytes; use surrogateescape for parsing, count undecodable bytes in the two taxon-name fields, do not repair or accept invalid binomials. Require the earlier EuPPollNet row counts (623,476 / exact focal 3,998 / focal species-level plant 3,923) and all previously specified binary map equivalence gates. Do not relax scientific matching or modify the source file. Re-run same workflow. No new numerical conclusions from this failed run.

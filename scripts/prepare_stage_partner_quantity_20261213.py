@@ -16,10 +16,26 @@ assert blob(P/"eu.csv.gz")=="6e639d4af81feee76eefa6804622f8b901c39feb"
 assert blob(P/"hosts.csv")=="06749c04bd5b7a754d6f7717a31c01c51357cae8"
 assert digest(P/"dopi.csv")=="b95d3084399ed2c0978af2485801108a27d14e843b9fed2611934ea582b745c8"
 edges=set()
-with gzip.open(P/"eu.csv.gz","rt",encoding="utf-8-sig",newline="") as f:
+# The hash-locked CSV includes non-UTF-8 bytes in some fields.
+# Surrogateescape is lossless, unlike ignoring bytes or guessing encodings.
+# No changed scientific names are accepted; keep exact ASCII binomial gates.
+eu_qa=Counter()
+def has_undecodable(x):
+    return isinstance(x,str) and any(0xDC80<=ord(c)<=0xDCFF for c in x)
+with gzip.open(P/"eu.csv.gz","rt",encoding="utf-8-sig",errors="surrogateescape",newline="") as f:
     for r in csv.DictReader(f):
+        eu_qa["rows"]+=1
         s=clean(r["Pollinator_accepted_name"]);p=clean(r["Plant_accepted_name"])
-        if s in panel and binom(p):edges.add(("eu",s,p))
+        if has_undecodable(s):eu_qa["pollinator_name_has_undecodable_bytes"]+=1
+        if has_undecodable(p):eu_qa["plant_name_has_undecodable_bytes"]+=1
+        if s in panel:
+            eu_qa["exact_focal_rows"]+=1
+            if binom(p):
+                eu_qa["focal_named_plant_rows"]+=1
+                edges.add(("eu",s,p))
+print("QUANTITY_EU_ENCODING_QA",json.dumps(dict(eu_qa)),flush=True)
+assert eu_qa["rows"]==623476
+assert eu_qa["exact_focal_rows"]==3998 and eu_qa["focal_named_plant_rows"]==3923
 dopi_rows=0
 with open(P/"dopi.csv",encoding="utf-8-sig",newline="") as f:
     for r in csv.DictReader(f):
