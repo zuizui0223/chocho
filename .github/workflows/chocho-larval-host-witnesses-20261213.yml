@@ -1,4 +1,4 @@
-name: Verify named plants in larval occurrence records
+name: Repair stage payload and review named larval plants
 on:
   push:
     branches: [analysis/chocho-life-stage-coverage-20261213]
@@ -52,7 +52,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: chocho-larval-host-evidence-screen
+          name: chocho-larval-host-evidence-stage-repair
           path: _host_evidence/
           retention-days: 90
           if-no-files-found: warn

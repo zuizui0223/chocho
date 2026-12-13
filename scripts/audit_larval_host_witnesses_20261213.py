@@ -33,6 +33,29 @@ def feeding_names(s):
     for m in re.finditer(r"\b(?:feeding on|eating|chewing|consuming|observed feeding on)\s+(?:the\s+)?(?:leaves of\s+)?([A-Z][a-z]{2,}\s+[a-z][a-z-]{2,})\b",s):
         out.append(m.group(1))
     return sorted(set(out))
+def stage_tokens(raw):
+    vals=raw if isinstance(raw,list) else [raw]
+    out=set()
+    for v in vals:
+        if v is None:continue
+        for term in re.split(r"[|;,/]+",str(v)):
+            t=term.strip().lower()
+            if t in ("larva","larval","larvae","caterpillar","caterpillars","larva (caterpillar)"):out.add("larva")
+            elif t in ("adult","imago","pupa","pupal","pupae","egg","eggs","juvenile","nymph","teneral","unknown"):
+                out.add({"pupal":"pupa","pupae":"pupa","eggs":"egg","imago":"adult"}.get(t,t))
+            elif t:out.add("unresolved")
+    return out
+def source_stage(o):
+    if not o:return set()
+    return {str(x.get("controlled_value_id")) for x in o.get("annotations",[]) or [] if str(x.get("controlled_attribute_id"))=="1" and (x.get("vote_score") or 0)>=0}
+def stage_grade(r,o):
+    gb=stage_tokens(r.get("lifeStage")); src=source_stage(o)
+    if src=={"6"} and gb in ({"larva"},set(),{"unresolved"},{"unknown"}):return "source_larva_consistent"
+    if gb=={"larva"} and not src:return "gbif_explicit_larva_only"
+    if ("larva" in gb and len(gb)>1) or ("6" in src and len(src)>1):return "multiple_stage_values"
+    if src and src!={"6"}:return "source_stage_disagreement"
+    if gb-{"unknown","unresolved"} and gb!={"larva"}:return "gbif_stage_disagreement"
+    return "stage_unresolved"
 def id_from_record(r):
     for field in ("occurrenceID","references","identifier"):
         v=str(r.get(field,"") or "")
@@ -77,8 +100,8 @@ def main():
                     rid=str(r.get("key",r.get("gbifID","")))
                     if not rid or rid in ids or str(r.get("speciesKey"))!=key[s]:
                         raise RuntimeError("nonmatching or duplicate GBIF record")
-                    if str(r.get("lifeStage","")).lower() not in ("larva","larval","larvae"):
-                        raise RuntimeError("unexpected stage")
+                    # Do not discard an entire cell because one row has
+                    # contradictory or unrecognized stage metadata.
                     ids.add(rid);local.append(r)
                 if data.get("endOfRecords") or offset+len(rr)>=n:break
                 if not rr:raise RuntimeError("empty page")
@@ -110,38 +133,43 @@ def main():
     # through the source's own taxonomy. Do not infer plant from a generic tag.
     def hostfield(n):
         return bool(re.search(r"\b(?:host\s*plant|food\s*plant|larval\s*host|larva[l]?\s*food|feeding\s*plant|plant\s*(?:species|taxon|name|eaten)|caterpillar\s*host|eating\s*plant|plant\s*on\s*which)\b",n,re.I))
-    taxids=set();field_names=Counter()
+    taxids=set();field_names=Counter(); taxon_errors=[]
     for o in obs.values():
         for f in o.get("ofvs",[]) or []:
             name=plain(f.get("name") or (f.get("observation_field") or {}).get("name"))
             if hostfield(name):
                 field_names[name]+=1
-                if str(f.get("value","")).isdigit() and str(f.get("datatype") or (f.get("observation_field") or {}).get("datatype") or "").lower()=="taxon":
+                if str(f.get("value","")).isdigit():
                     taxids.add(str(f["value"]))
     taxa={}
     ids=sorted(taxids,key=int)
-    for i in range(0,len(ids),30):
-        batch=ids[i:i+30]
+    for tid in ids:
         try:
-            v,_=request(API+"taxa?"+urllib.parse.urlencode({"id":",".join(batch),"per_page":30}))
+            v,_=request(API+"taxa/"+tid)
             for t in v.get("results",[]):
-                if str(t.get("id")) in batch and t.get("rank")=="species" and t.get("iconic_taxon_name")=="Plantae":
-                    taxa[str(t["id"])]=str(t["name"])
-        except Exception:pass
-        time.sleep(1.1)
+                if str(t.get("id"))==tid and t.get("rank")=="species" and t.get("iconic_taxon_name")=="Plantae":
+                    taxa[tid]=str(t["name"])
+        except Exception as e:taxon_errors.append({"error":str(e)})
+        time.sleep(.5)
     # Store only temporary name candidates and evidence flags. No full
     # observation metadata is written; event_id is a local ordinal.
-    candidates=[];events=[];meta_counts=Counter()
+    candidates=[];events=[];meta_counts=Counter(); raw_stages=Counter(); source_stages=Counter(); grade_counts=Counter(); grades_by_cell=defaultdict(Counter)
     for eid,(region,s,r) in enumerate(records,1):
         iid=id_from_record(r) if r.get("datasetKey")==INAT else None
         o=obs.get(iid)
+        raw_stages[json.dumps(r.get("lifeStage"),ensure_ascii=False,sort_keys=True)]+=1
+        source_stages["|".join(sorted(source_stage(o))) or "NONE"]+=1
+        grade=stage_grade(r,o);grade_counts[grade]+=1;grades_by_cell[(s,region)][grade]+=1
+        source_name=str((o.get("taxon") or {}).get("name","")) if o else ""
+        source_rank=str((o.get("taxon") or {}).get("rank","")) if o else ""
+        source_taxon_match=bool(o and (source_name==s or (source_rank in ("subspecies","variety","form") and source_name.startswith(s+" "))))
         gbif_fields={k:plain(r.get(k)) for k in ("associatedTaxa","occurrenceRemarks","dynamicProperties","behavior")}
         for k,v in gbif_fields.items():
             if v:meta_counts[k]+=1
         if iid:meta_counts["inat_linked"]+=1
         if o is not None:meta_counts["inat_recovered"]+=1
         link="https://www.inaturalist.org/observations/"+iid if o is not None else "https://www.gbif.org/occurrence/"+str(r.get("key",r.get("gbifID","")))
-        ev={"event":eid,"region":region,"species":s,"inat_recovered":int(o is not None),"associatedTaxa":int(bool(gbif_fields["associatedTaxa"])),"description_present":0,"host_field_present":0}
+        ev={"event":eid,"region":region,"species":s,"inat_recovered":int(o is not None),"associatedTaxa":int(bool(gbif_fields["associatedTaxa"])),"description_present":0,"host_field_present":0,"stage_grade":grade,"source_taxon_match":int(source_taxon_match)}
         found=set()
         def add(names,tier):
             for n in names:
@@ -169,9 +197,9 @@ def main():
                     add(candidate_names(val),"structured_host_plant_candidate")
         events.append(ev)
         for n,tier in sorted(found):
-            candidates.append({"event":eid,"region":region,"species":s,"plant":n,"tier":tier,"source_link":link})
-    save_csv(P/"events.csv",events,["event","region","species","inat_recovered","associatedTaxa","description_present","host_field_present"])
-    save_csv(P/"candidates.csv",candidates,["event","region","species","plant","tier","source_link"])
+            candidates.append({"event":eid,"region":region,"species":s,"plant":n,"tier":tier,"source_link":link,"stage_grade":grade,"source_taxon_match":int(source_taxon_match)})
+    save_csv(P/"events.csv",events,["event","region","species","inat_recovered","associatedTaxa","description_present","host_field_present","stage_grade","source_taxon_match"])
+    save_csv(P/"candidates.csv",candidates,["event","region","species","plant","tier","source_link","stage_grade","source_taxon_match"])
     # source_link is only used for one representative public witness per
     # strict group, not uploaded as a raw record-level table.
     summary={"scope_cells":42,"scope_species":18,"scope_regions":28,"expected_records":818,
@@ -183,8 +211,12 @@ def main():
        "inat_response_sha256":obs_hashes,"host_related_field_names":dict(field_names),"taxon_field_ids":len(ids),"resolved_plant_taxon_ids":len(taxa),
        "events_with_host_field":sum(r["host_field_present"] for r in events),"events_with_description":sum(r["description_present"] for r in events),
        "candidate_rows":len(candidates),"candidate_events":len({r["event"] for r in candidates}),
+       "gbif_returned_stage_payload_counts":dict(raw_stages),"inat_annotation_value_counts":dict(source_stages),
+       "stage_grades":dict(grade_counts),"stage_grades_by_cell":[{"species":k[0],"region":k[1],"grades":dict(v)} for k,v in sorted(grades_by_cell.items())],
+       "source_taxon_exact_or_infraspecific_matches":sum(r["source_taxon_match"] for r in events),"taxon_lookup_errors":taxon_errors,
        "candidate_tiers":dict(Counter(r["tier"] for r in candidates)),
-       "limits":["Fresh exact-key GBIF queries on frozen geometries, not reconstruction of original occurrence IDs from aggregate counts.","Original iNaturalist records linked by identifiers; descriptions and observer-provided fields are self-reported and not photo-verified.","Missing text or fields is not absence of host use.","Candidate names and explicit feeding phrases require WCVP/host matching and source review. No individual-level source dump, coordinates or observer details published."]}
+       "limits":["Fresh exact-key GBIF queries on frozen geometries, not reconstruction of original occurrence IDs from aggregate counts.","Original iNaturalist records linked by identifiers; descriptions and observer-provided fields are self-reported and not photo-verified.",
+                 "GBIF stage payload and iNaturalist Life Stage annotation IDs are audited separately. Multi-stage, contradictory and unresolved records are retained as diagnostics but cannot be counted as strict larval evidence.","Missing text or fields is not absence of host use.","Candidate names and explicit feeding phrases require WCVP/host matching and source review. No individual-level source dump, coordinates or observer details published."]}
     write_json(OUT/"acquisition_summary.json",summary)
     print("HOST_METADATA_COVERAGE",json.dumps({k:v for k,v in summary.items() if k not in ("record_query_receipts","inat_response_sha256")},ensure_ascii=False),flush=True)
 if __name__=="__main__":main()
