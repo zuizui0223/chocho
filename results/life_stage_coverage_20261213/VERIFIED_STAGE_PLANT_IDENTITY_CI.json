@@ -1,0 +1,519 @@
+{
+  "run_id": 49070654050,
+  "job_id": 150943200295,
+  "source_head": "462173d170f28cc4ebf4b156d7864ca40ab2d7da",
+  "artifact_id": 16658136913,
+  "artifact_sha256": "0fd469ec5b252cd71c5fc0951a25561fd6a8ea7cca842ed1430f29dfc2880198",
+  "conclusion": "success",
+  "local_replay": {
+    "species_rows": 26,
+    "native_matched_n": 25,
+    "positive": 18,
+    "negative": 7,
+    "loo_mean_range": [
+      0.0210569980608389,
+      0.028464210945992958
+    ],
+    "paired_unmatched_minus_matched": 0.010253954851058228,
+    "paired_bootstrap95_rounded": [
+      0.00306073,
+      0.01774755
+    ],
+    "remaining_arithmetic_ratio": 0.7062615162168138,
+    "verified_archive_sha": true
+  },
+  "report": {
+    "status": "EXPLORATORY_PLANT_MEMBERSHIP_MATCHING",
+    "species": 26,
+    "union_memberships": 1246,
+    "shared_memberships": 25,
+    "adult_only_memberships": 753,
+    "larva_only_memberships": 468,
+    "species_with_shared": 9,
+    "full_common_origin": {
+      "delta_i": {
+        "species": 26,
+        "mean": 0.033374359254466364,
+        "species_bootstrap_95": [
+          0.01725935646579192,
+          0.049051662097935926
+        ]
+      },
+      "delta_m": {
+        "species": 26,
+        "mean": 0.05296122202975426,
+        "species_bootstrap_95": [
+          0.021274245471701862,
+          0.08507724000384945
+        ]
+      },
+      "delta_g": {
+        "species": 26,
+        "mean": 0.046123224181935374,
+        "species_bootstrap_95": [
+          0.01984189018920706,
+          0.0721298146591135
+        ]
+      },
+      "nat_i": {
+        "species": 26,
+        "mean": 0.01774409239732266,
+        "species_bootstrap_95": [
+          0.006793626915746342,
+          0.029327100341831374
+        ]
+      },
+      "nat_g": {
+        "species": 26,
+        "mean": 0.037810022015283364,
+        "species_bootstrap_95": [
+          0.01589688116024063,
+          0.05986432973640558
+        ]
+      }
+    },
+    "exclusive": {
+      "delta_i": {
+        "species": 26,
+        "mean": 0.03378128705354045,
+        "species_bootstrap_95": [
+          0.017071419971822713,
+          0.04968484346142378
+        ]
+      },
+      "delta_m": {
+        "species": 26,
+        "mean": 0.055682718910360376,
+        "species_bootstrap_95": [
+          0.022778286575911605,
+          0.08774324419104435
+        ]
+      },
+      "delta_g": {
+        "species": 26,
+        "mean": 0.048116350279459125,
+        "species_bootstrap_95": [
+          0.02173403464907881,
+          0.0744455483698009
+        ]
+      },
+      "nat_i": {
+        "species": 26,
+        "mean": 0.015295690654176516,
+        "species_bootstrap_95": [
+          0.0034339079503783823,
+          0.027681651881867525
+        ]
+      },
+      "nat_g": {
+        "species": 26,
+        "mean": 0.03479763562844611,
+        "species_bootstrap_95": [
+          0.01118012453808041,
+          0.058800789398728584
+        ]
+      }
+    },
+    "matched": {
+      "family": {
+        "eligible_species": 6,
+        "total_common_support_weight": 43,
+        "support_gate": false,
+        "matched_contrasts": {
+          "delta_i": {
+            "species": 6,
+            "mean": 0.042312997302485354,
+            "species_bootstrap_95": [
+              -0.002787696356455129,
+              0.08741369096142586
+            ]
+          },
+          "delta_m": {
+            "species": 6,
+            "mean": 0.09542609522741814,
+            "species_bootstrap_95": [
+              -0.008186913883116414,
+              0.20469505762048826
+            ]
+          },
+          "delta_g": {
+            "species": 6,
+            "mean": 0.0775316967853596,
+            "species_bootstrap_95": [
+              -0.006062967150166266,
+              0.1662537666569496
+            ]
+          },
+          "nat_i": {
+            "species": 6,
+            "mean": -0.016603637805864827,
+            "species_bootstrap_95": [
+              -0.0282027484039868,
+              -0.0056098230305374475
+            ]
+          },
+          "nat_g": {
+            "species": 6,
+            "mean": -0.020672673098782606,
+            "species_bootstrap_95": [
+              -0.0514896128588118,
+              0.010097828606678447
+            ]
+          }
+        },
+        "same_species_unmatched_exclusive": {
+          "delta_i": {
+            "species": 6,
+            "mean": 0.033616568292575866,
+            "species_bootstrap_95": [
+              -0.010321400057157188,
+              0.07287185989011546
+            ]
+          },
+          "delta_m": {
+            "species": 6,
+            "mean": 0.06318216905828163,
+            "species_bootstrap_95": [
+              -0.04004576971945345,
+              0.16007806259515853
+            ]
+          },
+          "delta_g": {
+            "species": 6,
+            "mean": 0.05364868350491647,
+            "species_bootstrap_95": [
+              -0.0280997735098124,
+              0.13174412562175072
+            ]
+          },
+          "nat_i": {
+            "species": 6,
+            "mean": -0.014399138830549702,
+            "species_bootstrap_95": [
+              -0.02878118047715235,
+              0.0017355453823144316
+            ]
+          },
+          "nat_g": {
+            "species": 6,
+            "mean": -0.025193039019009673,
+            "species_bootstrap_95": [
+              -0.060186323553283384,
+              0.012967209444174213
+            ]
+          }
+        },
+        "same_species_full": {
+          "delta_i": {
+            "species": 6,
+            "mean": 0.02957401072056363,
+            "species_bootstrap_95": [
+              -0.014531045729694055,
+              0.06710640691086495
+            ]
+          },
+          "delta_m": {
+            "species": 6,
+            "mean": 0.05208184216510081,
+            "species_bootstrap_95": [
+              -0.04512385754317128,
+              0.15087271774644942
+            ]
+          },
+          "delta_g": {
+            "species": 6,
+            "mean": 0.044781831865723855,
+            "species_bootstrap_95": [
+              -0.03311098183676433,
+              0.12216577266406796
+            ]
+          },
+          "nat_i": {
+            "species": 6,
+            "mean": -0.006591071460846916,
+            "species_bootstrap_95": [
+              -0.021439648807348107,
+              0.008110821369867103
+            ]
+          },
+          "nat_g": {
+            "species": 6,
+            "mean": -0.012179263009927813,
+            "species_bootstrap_95": [
+              -0.04637554220981944,
+              0.020928246171814952
+            ]
+          }
+        }
+      },
+      "native": {
+        "eligible_species": 25,
+        "total_common_support_weight": 270,
+        "support_gate": true,
+        "matched_contrasts": {
+          "delta_i": {
+            "species": 25,
+            "mean": 0.0246544940487695,
+            "species_bootstrap_95": [
+              0.006873121290848129,
+              0.04178910637721045
+            ]
+          },
+          "delta_m": {
+            "species": 25,
+            "mean": 0.0448228654245439,
+            "species_bootstrap_95": [
+              0.009154748987973563,
+              0.08155786385156204
+            ]
+          },
+          "delta_g": {
+            "species": 25,
+            "mean": 0.0381010898925948,
+            "species_bootstrap_95": [
+              0.009485307983170545,
+              0.06765943177673141
+            ]
+          },
+          "nat_i": {
+            "species": 25,
+            "mean": 0.0062938824330799024,
+            "species_bootstrap_95": [
+              -0.0017704529728967057,
+              0.014832623072416756
+            ]
+          },
+          "nat_g": {
+            "species": 25,
+            "mean": 0.010634619497218022,
+            "species_bootstrap_95": [
+              -0.0015376348570937633,
+              0.023318962932788758
+            ]
+          }
+        },
+        "same_species_unmatched_exclusive": {
+          "delta_i": {
+            "species": 25,
+            "mean": 0.034908448899827735,
+            "species_bootstrap_95": [
+              0.01763973741176719,
+              0.0514062010660041
+            ]
+          },
+          "delta_m": {
+            "species": 25,
+            "mean": 0.058120998130909804,
+            "species_bootstrap_95": [
+              0.024327063597646678,
+              0.09146378335177094
+            ]
+          },
+          "delta_g": {
+            "species": 25,
+            "mean": 0.05016747222198347,
+            "species_bootstrap_95": [
+              0.022591047007541564,
+              0.07663208834578457
+            ]
+          },
+          "nat_i": {
+            "species": 25,
+            "mean": 0.015011159736926205,
+            "species_bootstrap_95": [
+              0.002953600542992966,
+              0.027982046455841278
+            ]
+          },
+          "nat_g": {
+            "species": 25,
+            "mean": 0.03238646968953698,
+            "species_bootstrap_95": [
+              0.008573651095854132,
+              0.057099464371780394
+            ]
+          }
+        },
+        "same_species_full": {
+          "delta_i": {
+            "species": 25,
+            "mean": 0.03448524398879067,
+            "species_bootstrap_95": [
+              0.017871757403124893,
+              0.050296173641393736
+            ]
+          },
+          "delta_m": {
+            "species": 25,
+            "mean": 0.05529064137507945,
+            "species_bootstrap_95": [
+              0.02234119664896828,
+              0.08795666648358534
+            ]
+          },
+          "delta_g": {
+            "species": 25,
+            "mean": 0.04809462108055877,
+            "species_bootstrap_95": [
+              0.021642606391652625,
+              0.07489587571757186
+            ]
+          },
+          "nat_i": {
+            "species": 25,
+            "mean": 0.0175574975497982,
+            "species_bootstrap_95": [
+              0.006366925884900157,
+              0.02974830000941117
+            ]
+          },
+          "nat_g": {
+            "species": 25,
+            "mean": 0.03551935153184772,
+            "species_bootstrap_95": [
+              0.013336820386053142,
+              0.0582957556053623
+            ]
+          }
+        }
+      },
+      "both": {
+        "eligible_species": 5,
+        "total_common_support_weight": 34,
+        "support_gate": false,
+        "matched_contrasts": {
+          "delta_i": {
+            "species": 5,
+            "mean": 0.01760797559116887,
+            "species_bootstrap_95": [
+              -0.01554488462051487,
+              0.04822341057635175
+            ]
+          },
+          "delta_m": {
+            "species": 5,
+            "mean": 0.019800176382454873,
+            "species_bootstrap_95": [
+              -0.047515236755743075,
+              0.07062377847187976
+            ]
+          },
+          "delta_g": {
+            "species": 5,
+            "mean": 0.01903322362671956,
+            "species_bootstrap_95": [
+              -0.035947864240547175,
+              0.06310446704755648
+            ]
+          },
+          "nat_i": {
+            "species": 5,
+            "mean": -0.012523312355245128,
+            "species_bootstrap_95": [
+              -0.020784313725490194,
+              -0.00702341542677677
+            ]
+          },
+          "nat_g": {
+            "species": 5,
+            "mean": -0.007842927924228735,
+            "species_bootstrap_95": [
+              -0.03047939714606381,
+              0.010331694803239522
+            ]
+          }
+        },
+        "same_species_unmatched_exclusive": {
+          "delta_i": {
+            "species": 5,
+            "mean": 0.02183093991273724,
+            "species_bootstrap_95": [
+              -0.02342769861567816,
+              0.0632668165122526
+            ]
+          },
+          "delta_m": {
+            "species": 5,
+            "mean": 0.023909049694562,
+            "species_bootstrap_95": [
+              -0.06877691147393954,
+              0.10872799359813765
+            ]
+          },
+          "delta_g": {
+            "species": 5,
+            "mean": 0.02393647732493249,
+            "species_bootstrap_95": [
+              -0.0521479124936177,
+              0.09400519532107701
+            ]
+          },
+          "nat_i": {
+            "species": 5,
+            "mean": -0.021178988143740016,
+            "species_bootstrap_95": [
+              -0.03227290626395486,
+              -0.010085070023525168
+            ]
+          },
+          "nat_g": {
+            "species": 5,
+            "mean": -0.04073126463950261,
+            "species_bootstrap_95": [
+              -0.06884399015487741,
+              -0.010331112631715387
+            ]
+          }
+        },
+        "same_species_full": {
+          "delta_i": {
+            "species": 5,
+            "mean": 0.016979870826322557,
+            "species_bootstrap_95": [
+              -0.028236174376221723,
+              0.055673181860619717
+            ]
+          },
+          "delta_m": {
+            "species": 5,
+            "mean": 0.010588657422745002,
+            "species_bootstrap_95": [
+              -0.07931641077328265,
+              0.085612961223772
+            ]
+          },
+          "delta_g": {
+            "species": 5,
+            "mean": 0.013296255357901368,
+            "species_bootstrap_95": [
+              -0.06076594734074157,
+              0.07559928756423001
+            ]
+          },
+          "nat_i": {
+            "species": 5,
+            "mean": -0.01180930730009667,
+            "species_bootstrap_95": [
+              -0.02684996534282378,
+              0.0015129949220967095
+            ]
+          },
+          "nat_g": {
+            "species": 5,
+            "mean": -0.025114733428604364,
+            "species_bootstrap_95": [
+              -0.055953860590974715,
+              0.002682630522251814
+            ]
+          }
+        }
+      }
+    },
+    "limits": [
+      "Catalogue-derived partner lists, not measured diets. Common-origin restriction may differ from original larval mapping; full diagnostic contrast reported separately.",
+      "Matching uses only stage-exclusive taxa and minimum counts in common strata. Each species equal weight. Native region count is a coarse distribution proxy; matched subset is not random.",
+      "At least 10 species with matched weight >=2 required for interpretable contrast. Species bootstrap fixes observed plant lists, regions and shared taxa; no phylogenetic correction.",
+      "Does not remove selective sampling or identify causal effects of life stage. No raw plant memberships exported."
+    ]
+  }
+}

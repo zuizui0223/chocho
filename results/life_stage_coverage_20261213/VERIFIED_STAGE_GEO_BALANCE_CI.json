@@ -1,0 +1,152 @@
+{
+  "run_id": 49071044979,
+  "job_id": 150944437734,
+  "artifact_id": 16658116951,
+  "artifact_sha256": "c4d917035be5fc4afb03f035942f191ed181ea2bcc37cf267897ba66f4fe0b74",
+  "conclusion": "success",
+  "report": {
+    "status": "EXPLORATORY_LOCAL_GEOGRAPHY_SENSITIVITY",
+    "geo_blob": "4aba89565354edc6c44d566523864cec66a30cbe",
+    "method": "Fixed26 species; paired L-A introduced fraction, subtract mainland mean from island mean within each TDWG level1 division with >=3 geographic units each. Equal weights over 26 species and seven divisions. Species-only and paired species+division bootstrap (20,000 draws). Fixed observed lists and regions; post hoc sensitivity, not causal or a random global sample.",
+    "region_counts": {
+      "island": {
+        "1": 8,
+        "2": 18,
+        "3": 8,
+        "4": 16,
+        "5": 7,
+        "6": 28,
+        "7": 4,
+        "8": 19,
+        "9": 11
+      },
+      "mainland": {
+        "1": 29,
+        "2": 51,
+        "3": 41,
+        "4": 13,
+        "5": 6,
+        "6": 0,
+        "7": 67,
+        "8": 29,
+        "9": 1
+      }
+    },
+    "results": {
+      "eu_dopi": {
+        "divisions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8
+        ],
+        "division_gap": {
+          "1": -0.02743552805544164,
+          "2": 0.00939811714001596,
+          "3": -0.011082616716206183,
+          "4": -0.012270758893711077,
+          "5": -0.033491572918306026,
+          "7": -0.008738141919085592,
+          "8": -0.021637581481527304
+        },
+        "equal_division_species_mean": -0.015036868977751697,
+        "species_bootstrap95": [
+          -0.029803368057817036,
+          -0.001568220009705856
+        ],
+        "species_division_bootstrap95": [
+          -0.03563056608073703,
+          0.0026541181333554443
+        ],
+        "leave_one_division_range": [
+          -0.019109366664046303,
+          -0.011961084987659309
+        ],
+        "positive_species": 11
+      },
+      "restricted_union": {
+        "divisions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8
+        ],
+        "division_gap": {
+          "1": -0.02298454718987913,
+          "2": 0.008901250391274788,
+          "3": -0.0077754838874565645,
+          "4": -0.008712750660598245,
+          "5": -0.03277024290914548,
+          "7": -0.0030235015324078223,
+          "8": -0.019694207188651572
+        },
+        "equal_division_species_mean": -0.012294211853837719,
+        "species_bootstrap95": [
+          -0.025196132017753618,
+          -0.000044276624030620825
+        ],
+        "species_division_bootstrap95": [
+          -0.03200477339361844,
+          0.004440265305253386
+        ],
+        "leave_one_division_range": [
+          -0.015826788894689796,
+          -0.008881540011286422
+        ],
+        "positive_species": 12
+      },
+      "all_three": {
+        "divisions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8
+        ],
+        "division_gap": {
+          "1": -0.02300870416133388,
+          "2": 0.008624803641776462,
+          "3": -0.008774753964382341,
+          "4": -0.009198507943611397,
+          "5": -0.031025206745764786,
+          "7": -0.006196778876992119,
+          "8": -0.021831291855248458
+        },
+        "equal_division_species_mean": -0.013058634272222359,
+        "species_bootstrap95": [
+          -0.026439628515833605,
+          -0.0004103241864566228
+        ],
+        "species_division_bootstrap95": [
+          -0.03210884231417483,
+          0.003674487410053262
+        ],
+        "leave_one_division_range": [
+          -0.01667254059122216,
+          -0.010064205526631955
+        ],
+        "positive_species": 10
+      }
+    },
+    "endpoint_overlap": {
+      "rarefaction14": 14,
+      "fixed26": 4,
+      "eu_dopi": 4,
+      "restricted_union": 7,
+      "all_three": 9
+    },
+    "limits": [
+      "Seven common-support divisions; Pacific excluded (zero mainland), Antarctic division excluded (one mainland). No general island effect inferred from this subset.",
+      "Plants shared across species and regions; bootstrap does not correct phylogeny or all spatial dependence. Seven division clusters are few.",
+      "The equal-record breadth and resource-richness findings are mostly on different species. Only four species overlap fixed26 and rarefaction14; do not claim a within-species mechanism joining these endpoints."
+    ]
+  }
+}
