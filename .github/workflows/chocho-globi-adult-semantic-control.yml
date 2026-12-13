@@ -1,0 +1,54 @@
+name: Inspect GloBI relation labels and verify semantic positive controls
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/pilot_globi_adult_partners_v3_20261213.py
+      - .github/workflows/chocho-globi-adult-semantic-control.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  schema-and-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: matildabrown/rWCVPdata
+          ref: 65bed76bae9d644ccb6ad200c05f9f5071d89e05
+          path: _wcvp
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch fixed stage-count archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _globi_input
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16652518454/zip" > _globi_input/repair.zip
+      - name: Probe actual API schema and conditionally acquire fixed 18 species
+        run: |
+          python -m py_compile scripts/pilot_globi_adult_partners_v3_20261213.py
+          python -u scripts/pilot_globi_adult_partners_v3_20261213.py --repair _globi_input/repair.zip
+      - name: Resolve species names only if visitor data recovered
+        run: |
+          if [ "$(python -c 'import json; print(json.load(open("_globi_adult/pilot.json"))["distinct_visitor_pairs"])')" -gt 0 ]; then
+            command -v Rscript || (sudo apt-get update -qq && sudo apt-get install -y -qq r-base-core)
+            Rscript scripts/map_adult_flower_partners_20261213.R _globi_input/visits.csv.gz _wcvp provenance/reviewer_defenses/results/host_forecast_validation_20261029/forecast_all_225_disposition.csv _globi_adult
+          fi
+      - name: Remove temporary sources
+        if: always()
+        run: rm -rf _globi_input _wcvp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chocho-globi-semantic-control
+          path: _globi_adult/
+          retention-days: 90
+          if-no-files-found: warn

@@ -1,0 +1,47 @@
+name: Acquire original adult nectar partner archives
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/audit_adult_partner_archives_20261213.py
+      - .github/workflows/chocho-adult-archive-sources.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: matildabrown/rWCVPdata
+          ref: 65bed76bae9d644ccb6ad200c05f9f5071d89e05
+          path: _wcvp
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check direct archives and filter documented nectar records
+        run: |
+          python -m py_compile scripts/audit_adult_partner_archives_20261213.py
+          python -u scripts/audit_adult_partner_archives_20261213.py
+      - name: Resolve archive nectar partners through WCVP v13
+        run: |
+          if [ "$(python -c 'import json; print(json.load(open("_adult_archive/dopi_nectar_summary.json")).get("distinct_species_plant_pairs",0))')" -gt 0 ]; then
+            command -v Rscript || (sudo apt-get update -qq && sudo apt-get install -y -qq r-base-core)
+            Rscript scripts/map_adult_flower_partners_20261213.R _adult_archive_input/dopi_nectar.csv.gz _wcvp provenance/reviewer_defenses/results/host_forecast_validation_20261029/forecast_all_225_disposition.csv _adult_archive
+          fi
+      - name: Remove source archives
+        if: always()
+        run: rm -rf _adult_archive_input _wcvp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chocho-adult-original-archive-audit
+          path: _adult_archive/
+          retention-days: 90
+          if-no-files-found: warn
