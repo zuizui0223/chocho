@@ -1,0 +1,56 @@
+name: Replay partner richness on official 369-region universe
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - .github/workflows/chocho-stage-quantity-official-replay.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: bb4d8f00fbdb97fa2d90f606a8c9e7e0620646f2
+          path: _frozen
+          persist-credentials: false
+          sparse-checkout: |
+            provenance/reviewer_defenses/results/global_colonial_resource_beta_20261031/beta_baseline_v3.matrix.csv.gz
+            provenance/reviewer_defenses/results/global_colonial_resource_beta_20261031/beta_baseline_v3.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover verified count reconstruction and map archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _quantity_input _quantity_result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16657119092/zip" > _quantity_input/count.zip
+          echo "6360246e1a60abfcd43b3a7f533d82a853f2b9ef207ea45088ce59bb6392c1a2  _quantity_input/count.zip" | sha256sum -c -
+          unzip -j _quantity_input/count.zip partner_counts.csv -d _quantity_result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16651785287/zip" > _quantity_input/eu.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16656387057/zip" > _quantity_input/dopi.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16656342296/zip" > _quantity_input/globi.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16652518454/zip" > _quantity_input/island.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16656420259/zip" > _quantity_input/provider.zip
+          python -m pip install 'pandas>=2.2,<3' 'numpy>=1.26,<3' 'statsmodels>=0.14,<1'
+      - name: Verify exact original binary matrix and official-domain adult maps
+        run: |
+          python scripts/audit_stage_partner_quantity_20261213.py
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: chocho-stage-quantity-official-replay
+          path: _quantity_result/quantity_summary.json
+          retention-days: 90
