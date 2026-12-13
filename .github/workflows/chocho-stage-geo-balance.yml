@@ -1,0 +1,40 @@
+name: Replay geographically balanced stage resource contrast
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/audit_stage_geo_balance_20261213.py
+      - .github/workflows/chocho-stage-geo-balance.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover and replay exact aggregates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _geo_inputs
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16658061829/zip" > _geo_inputs/counts.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16652518454/zip" > _geo_inputs/island.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16651785287/zip" > _geo_inputs/eu.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16656387057/zip" > _geo_inputs/dopi.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16656420259/zip" > _geo_inputs/provider.zip
+          python -m pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3'
+          python scripts/audit_stage_geo_balance_20261213.py --counts _geo_inputs/counts.zip --island _geo_inputs/island.zip --eu _geo_inputs/eu.zip --dopi _geo_inputs/dopi.zip --provider _geo_inputs/provider.zip --out _geo_result
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: chocho-stage-geo-balance
+          path: _geo_result/
+          retention-days: 90
