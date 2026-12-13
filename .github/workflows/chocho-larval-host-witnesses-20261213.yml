@@ -1,0 +1,58 @@
+name: Verify named plants in larval occurrence records
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/audit_larval_host_witnesses_20261213.py
+      - scripts/resolve_larval_host_witnesses_20261213.R
+      - scripts/summarize_larval_host_witnesses_20261213.py
+      - .github/workflows/chocho-larval-host-witnesses-20261213.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  host-witnesses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: matildabrown/rWCVPdata
+          ref: 65bed76bae9d644ccb6ad200c05f9f5071d89e05
+          path: _wcvp
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover frozen counts and pinned HOSTS source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _host_input
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16652518454/zip" > _host_input/repair.zip
+          curl --fail --location --retry 3 --silent --show-error https://raw.githubusercontent.com/globalbioticinteractions/HOSTS/808e0b869f9ec1adf8efff87cf6a395adda103e0/resource.csv -o _host_input/hosts.csv
+          test "$(git hash-object _host_input/hosts.csv)" = 06749c04bd5b7a754d6f7717a31c01c51357cae8
+          test "$(git -C _wcvp rev-parse HEAD)" = 65bed76bae9d644ccb6ad200c05f9f5071d89e05
+      - name: Retrieve exact 42-cell larval record metadata and source-linked observations
+        run: |
+          python -m py_compile scripts/audit_larval_host_witnesses_20261213.py
+          python -u scripts/audit_larval_host_witnesses_20261213.py --repair _host_input/repair.zip
+      - name: Resolve named plants and regional origins
+        run: |
+          command -v Rscript || (sudo apt-get update -qq && sudo apt-get install -y -qq r-base-core)
+          Rscript scripts/resolve_larval_host_witnesses_20261213.R _private_stage_hosts _wcvp _host_input/hosts.csv _host_evidence
+          python scripts/summarize_larval_host_witnesses_20261213.py
+      - name: Remove temporary source-derived candidates
+        if: always()
+        run: rm -rf _private_stage_hosts _host_input _wcvp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chocho-larval-host-evidence-screen
+          path: _host_evidence/
+          retention-days: 90
+          if-no-files-found: warn
