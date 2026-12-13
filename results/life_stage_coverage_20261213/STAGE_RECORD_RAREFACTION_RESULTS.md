@@ -1,0 +1,13 @@
+# Equal-count adult vs larval recording geography (exploratory, 2026-12-13)
+
+While the separate plant-partner count reconstruction runs, test one descriptive endpoint: whether observed adult-stage records span more island botanical regions than larval records at equal record counts. Reuse exact provider119 aggregate artifact 16656420259 (SHA256 2fd7001299d828e9b2eadcac41e32f827daac1788769d600e303357a0fdea0cb), 1,748 unique species-region-period rows, 146 species, 76 active contained footprints; 22,596 adult and 1,565 larval incidences. Do not add new records or infer absence. Late period (2018–2024), 20 records per stage and species is primary descriptive comparison, 5/10, fixed14, pooled and early sensitivity. Exact expectation: sum across regions of 1 - C(N-n_region,m)/C(N,m). Equal-weight species, 10,000 bootstrap resamples of paired species differences, fixed RNG. Local Python calculation executed and source hash verified; CI replay separate.
+
+| Stage records drawn | Species | Adult mean expected recorded regions | Larva mean | Adult minus larva | Species bootstrap 95% |
+|---:|---:|---:|---:|---:|---|
+| 5 | 26 | 2.6661114 | 2.3036584 | +0.3624530 | +0.1097230,+0.6323755 |
+| 10 | 19 | 3.7914425 | 3.0968173 | +0.6946252 | +0.2962777,+1.1463901 |
+| 20 | 14 | 4.8655168 | 3.9471438 | +0.9183731 | +0.2893063,+1.7262067 |
+
+At m=20, 10 adult-greater, 3 larva-greater, 1 equal. Adult expected richness 23.27% larger relative to larva. Removing monarch: +1.0042250 (13 species, interval +0.3310045,+1.8487508). Removing the species with largest positive difference (Ascia monuste, explicitly post hoc influence check): +0.5990542 (+0.1606360,+1.0536799). All leave-one-species-out means positive (0.5990542–1.0295371). Same 14-species cohort at m=5 and 10: +0.3993052 and +0.6490422. Pooled m=20 +0.9769486 (+0.3655978,+1.6428468); early m=20 only 1 species, no interval. The difference in I-positive / known-positive expected regional count ratios (larva minus adult) at m=20 is +0.0118935 (95% -0.0384374,+0.0672441): no clear stage difference in this host-origin composition.
+
+Interpretation: stage-specific recorded spatial breadth differs even after standardizing the number of incidences and comparing the same species and source. Not a biological range, dispersal or occupancy estimate. Adult and larval observers, annotation, phenology and geographic effort can differ; no phylogenetic correction, representative species sampling or demographic claim. No evidence that exotic-host supply causes the observed difference. This is a post hoc exploratory analysis, not independent confirmation. Existing main unchanged. Prior plant partner count CI 49068599538 remains separate; cannot report its numerical results until verified.

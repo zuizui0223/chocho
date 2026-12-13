@@ -1,0 +1,36 @@
+name: Replay equal-count stage recording geography
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/audit_stage_record_rarefaction_20261213.py
+      - .github/workflows/chocho-stage-record-rarefaction.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover fixed provider artifact and verify exact rarefaction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _rare
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16656420259/zip" > _rare/provider.zip
+          python -m pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'scipy>=1.13,<2'
+          python scripts/audit_stage_record_rarefaction_20261213.py --provider _rare/provider.zip --out _rare_result
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: chocho-stage-record-rarefaction
+          path: _rare_result/
+          retention-days: 90
