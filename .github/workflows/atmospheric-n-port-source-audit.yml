@@ -1,0 +1,27 @@
+name: Atmospheric N deposition source audit
+on:
+  push:
+    branches:
+      - analysis/atmospheric-n-port-20261213
+    paths:
+      - scripts/exploratory_atmospheric_n_source_audit.py
+      - .github/workflows/atmospheric-n-port-source-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Retrieve and audit official Figshare metadata
+        run: python scripts/exploratory_atmospheric_n_source_audit.py --out work/atmospheric_n_source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atmospheric-n-source-metadata
+          path: work/atmospheric_n_source/
+          retention-days: 30
