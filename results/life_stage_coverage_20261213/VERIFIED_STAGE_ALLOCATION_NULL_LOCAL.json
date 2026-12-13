@@ -1,0 +1,93 @@
+{
+  "status": "LOCAL_EXECUTION_COMPLETED",
+  "source_artifacts": {
+    "provider": {
+      "id": 16656420259,
+      "sha256": "2fd7001299d828e9b2eadcac41e32f827daac1788769d600e303357a0fdea0cb"
+    },
+    "geo": {
+      "sha256": "57507353d9bfb81689618b1876b41df29428b197c07444f0eef9f2fc55454682",
+      "file": "chocho_original_island_isolation_20261125.zip"
+    }
+  },
+  "period": "2018-2024",
+  "draw_per_stage": 20,
+  "simulations": 10000,
+  "seed": 20261213,
+  "results": {
+    "species_fixed": {
+      "all": {
+        "species": 14,
+        "observed_mean": 0.9183730605681879,
+        "null_mean": 0.0015913664617923937,
+        "null_95": [
+          -0.31887317720746355,
+          0.3099247533811973
+        ],
+        "observed_minus_null_mean": 0.9167816941063955,
+        "upper_tail_monte_carlo": 0.00009999000099990002
+      },
+      "without_monarch": {
+        "species": 13,
+        "observed_mean": 1.0042250271543156,
+        "null_mean": 0.001463273481714777,
+        "null_95": [
+          -0.3424645862488388,
+          0.3320016682501973
+        ],
+        "upper_tail_monte_carlo": 0.00009999000099990002
+      },
+      "without_largest_observed_difference": {
+        "excluded": "Ascia monuste",
+        "species": 13,
+        "observed_mean": 0.5990542286370097,
+        "null_mean": 0.0026393138176437473,
+        "null_95": [
+          -0.3059906378725503,
+          0.29961890057914686
+        ],
+        "upper_tail_monte_carlo": 0.00009999000099990002
+      }
+    },
+    "species_level1_fixed": {
+      "all": {
+        "species": 14,
+        "observed_mean": 0.9183730605681879,
+        "null_mean": 0.35263356142703345,
+        "null_95": [
+          0.11480639096208506,
+          0.5888860255974427
+        ],
+        "observed_minus_null_mean": 0.5657394991411544,
+        "upper_tail_monte_carlo": 0.00009999000099990002
+      },
+      "without_monarch": {
+        "species": 13,
+        "observed_mean": 1.0042250271543156,
+        "null_mean": 0.39793626665416937,
+        "null_95": [
+          0.1430272370351936,
+          0.6515402842890284
+        ],
+        "upper_tail_monte_carlo": 0.00009999000099990002
+      },
+      "without_largest_observed_difference": {
+        "excluded": "Ascia monuste",
+        "species": 13,
+        "observed_mean": 0.5990542286370097,
+        "null_mean": 0.3793926062106234,
+        "null_95": [
+          0.17651170008207853,
+          0.5821429004818124
+        ],
+        "observed_minus_null_mean": 0.21966162242638637,
+        "upper_tail_monte_carlo": 0.016698330166983303
+      }
+    }
+  },
+  "limits": [
+    "Post hoc conditional allocation diagnostic; stage labels may overlap and detection and annotation are not exchangeable. Not a test of ecological dispersal or resource causation.",
+    "Level1 group conditioning does not equalize within-island or within-survey sampling.",
+    "Selected 14 species with adequate recorded counts; neither random global sample nor phylogenetically independent."
+  ]
+}
