@@ -1,0 +1,44 @@
+name: Expand provider matched stage bridge to recovered islands
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/expand_provider_stage119_20261213.py
+      - .github/workflows/chocho-provider-stage119-20261213.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  provider119:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable repaired island and prior provider data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _stage119_input
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16652518454/zip" > _stage119_input/repair.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16653275350/zip" > _stage119_input/prior.zip
+          python -m pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'statsmodels>=0.14,<1'
+      - name: Fill 645 missing provider-period cells with exact query keys
+        run: |
+          python -m py_compile scripts/expand_provider_stage119_20261213.py
+          python -u scripts/expand_provider_stage119_20261213.py --repair _stage119_input/repair.zip --prior _stage119_input/prior.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chocho-provider-stage119
+          path: _stage_provider119/
+          retention-days: 90
+          if-no-files-found: warn
