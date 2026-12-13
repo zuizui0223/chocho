@@ -1,0 +1,70 @@
+name: Trace high-contribution larval plants to local reports and stage observations
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/audit_top_stage_hosts_20261213.py
+      - scripts/map_top_stage_hosts_20261213.R
+      - scripts/scan_top_stage_host_metadata_20261213.py
+      - .github/workflows/chocho-top-stage-host-bridge.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: matildabrown/rWCVPdata
+          ref: 65bed76bae9d644ccb6ad200c05f9f5071d89e05
+          path: _wcvp
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 59766635d71063886d1765740bfeca3ff78daa30
+          path: _old_locality
+          persist-credentials: false
+          sparse-checkout: |
+            data/frozen/HOSTS_locality_WGSRPD3_strict_crosswalk_20261116.csv
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover frozen source and previous result archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _tophost_input _tophost_result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16659800577/zip" > _tophost_input/concentration.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16658483096/zip" > _tophost_input/attributes.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16652518454/zip" > _tophost_input/island.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16656420259/zip" > _tophost_input/provider.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/14232301123/zip" > _tophost_input/host.zip
+          cp _old_locality/data/frozen/HOSTS_locality_WGSRPD3_strict_crosswalk_20261116.csv _tophost_input/crosswalk.csv
+          curl --fail --location --retry 3 --silent --show-error https://raw.githubusercontent.com/globalbioticinteractions/HOSTS/808e0b869f9ec1adf8efff87cf6a395adda103e0/resource.csv -o _tophost_input/hosts.csv
+          python -m pip install 'pandas>=2.2,<3'
+      - name: Verify top10 exact species IDs and local report overlap
+        run: |
+          python scripts/audit_top_stage_hosts_20261213.py prepare
+          command -v Rscript || (sudo apt-get update -qq && sudo apt-get install -y -qq r-base-core)
+          Rscript scripts/map_top_stage_hosts_20261213.R _tophost_input _wcvp
+          python scripts/audit_top_stage_hosts_20261213.py analyze
+      - name: Inspect original source observations for exact named high-contribution plants
+        run: |
+          python -u scripts/scan_top_stage_host_metadata_20261213.py
+      - name: Remove temporary source inputs
+        if: always()
+        run: rm -rf _tophost_input _old_locality _wcvp _private_stage_hosts _host_evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chocho-top-stage-host-bridge
+          path: _tophost_result/
+          retention-days: 90
+          if-no-files-found: warn
