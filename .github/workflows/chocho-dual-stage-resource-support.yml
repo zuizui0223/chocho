@@ -1,0 +1,41 @@
+name: Replay dual-resource stage support diagnostic
+on:
+  push:
+    branches: [analysis/chocho-life-stage-coverage-20261213]
+    paths:
+      - scripts/audit_dual_stage_resource_support_20261213.py
+      - results/life_stage_coverage_20261213/VERIFIED_DUAL_RESOURCE_EXPLORATORY.json
+      - .github/workflows/chocho-dual-stage-resource-support.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay archived aggregate source contrast
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _dual_input _dual_result
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16652518454/zip" > _dual_input/island.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16651785287/zip" > _dual_input/partner.zip
+          python -m pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' 'statsmodels>=0.14,<1'
+          python scripts/audit_dual_stage_resource_support_20261213.py --island _dual_input/island.zip --partner _dual_input/partner.zip --out _dual_result/summary.json
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: dual-stage-resource-support-replay
+          path: _dual_result/
+          retention-days: 90
